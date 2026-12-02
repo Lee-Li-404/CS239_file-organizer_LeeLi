@@ -1,0 +1,8 @@
+interpreter: user_instruction
+planner: intent
+executor: request
+planner: result
+analyzer: request
+planner: classification_report
+interpreter: result
+planner: status

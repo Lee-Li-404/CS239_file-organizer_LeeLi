@@ -1,0 +1,11 @@
+interpreter: user_instruction
+planner: intent
+executor: evidence_request
+analyzer: classification_request
+planner: evidence_result
+Plan v1: 1 operation(s).
+planner: classification_report
+executor: execute_plan
+executor: execute_plan
+planner: execution_result
+planner: execution_result

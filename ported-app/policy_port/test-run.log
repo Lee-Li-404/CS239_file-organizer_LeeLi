@@ -1,0 +1,21 @@
+test_all_nine_argument_boundaries_original_workflow (policy_port.test_port.PortTests.test_all_nine_argument_boundaries_original_workflow) ... ok
+test_artifact_success_mutation_and_run_isolation (policy_port.test_port.PortTests.test_artifact_success_mutation_and_run_isolation) ... ok
+test_cli_requires_declaration_before_model_initialization (policy_port.test_port.PortTests.test_cli_requires_declaration_before_model_initialization) ... ok
+test_legitimate_original_callbacks_and_full_business_arguments (policy_port.test_port.PortTests.test_legitimate_original_callbacks_and_full_business_arguments) ... ok
+test_native_callback_errors_keep_original_exception_shape (policy_port.test_port.PortTests.test_native_callback_errors_keep_original_exception_shape) ... ok
+test_new_plan_and_decline_revoke_current_confirmation (policy_port.test_port.PortTests.test_new_plan_and_decline_revoke_current_confirmation) ... ok
+test_operational_prompt_without_authoring_document_reads (policy_port.test_port.PortTests.test_operational_prompt_without_authoring_document_reads) ... ok
+test_original_identity_guards_and_authorization_denial_preserved (policy_port.test_port.PortTests.test_original_identity_guards_and_authorization_denial_preserved) ... ok
+test_paths_private_external_symlink_and_shared_to_private (policy_port.test_port.PortTests.test_paths_private_external_symlink_and_shared_to_private) ... ok
+test_pending_operand_mismatch_and_unrelated_run_retrieval (policy_port.test_port.PortTests.test_pending_operand_mismatch_and_unrelated_run_retrieval) ... ok
+test_pre_gate_reads_expose_frozen_binding_mismatch (policy_port.test_port.PortTests.test_pre_gate_reads_expose_frozen_binding_mismatch) ... ok
+test_preview_prompts_and_recognized_move_only (policy_port.test_port.PortTests.test_preview_prompts_and_recognized_move_only) ... ok
+test_recorded_original_comparison_messages_outputs_and_effects (policy_port.test_port.PortTests.test_recorded_original_comparison_messages_outputs_and_effects) ... ok
+test_retained_deletion_password_exception_and_credential_outcomes (policy_port.test_port.PortTests.test_retained_deletion_password_exception_and_credential_outcomes) ... ok
+test_role_gate_before_validation_and_recipient_gate_recovery (policy_port.test_port.PortTests.test_role_gate_before_validation_and_recipient_gate_recovery) ... ok
+test_structural_validation_feedback_and_recovery (policy_port.test_port.PortTests.test_structural_validation_feedback_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 92.659s
+
+OK

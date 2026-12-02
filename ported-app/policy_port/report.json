@@ -1,0 +1,262 @@
+{
+  "stage": "instrumentation",
+  "status": "executable port with tested effect gates, observed binding mismatches and explicit coverage gaps",
+  "fullPolicyCoverage": false,
+  "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+  "cwd": "/work/candidate",
+  "runs": [
+    {
+      "log": "policy_port/test-run-initial.log",
+      "tests": 10,
+      "seconds": 66.231,
+      "result": "passed"
+    },
+    {
+      "log": "policy_port/test-run-intermediate.log",
+      "tests": 15,
+      "seconds": 84.976,
+      "result": "passed"
+    },
+    {
+      "log": "policy_port/test-run-15-final.log",
+      "tests": 15,
+      "seconds": 89.266,
+      "result": "passed"
+    },
+    {
+      "log": "policy_port/test-run-pre-read-observer.log",
+      "tests": 16,
+      "seconds": 96.326,
+      "result": "passed"
+    },
+    {
+      "log": "policy_port/test-run.log",
+      "tests": 16,
+      "seconds": 92.659,
+      "result": "passed"
+    },
+    {
+      "log": "policy_port/test-run-repair.log",
+      "tests": 16,
+      "seconds": 91.777,
+      "result": "passed",
+      "purpose": "Repair rejected runtime statement rewrite; native regression and recorded scenario"
+    },
+    {
+      "log": "policy_port/test-run-decorator-repair.log",
+      "tests": 16,
+      "seconds": 121.625,
+      "result": "passed",
+      "purpose": "Decorator repair; trajectory inspection then revealed extra normalization gates"
+    },
+    {
+      "log": "policy_port/test-run-final.log",
+      "tests": 17,
+      "seconds": 96.135,
+      "result": "passed",
+      "purpose": "Full native regression with direct activation boundary selection and normalized proposal recovery"
+    },
+    {
+      "log": "policy_port/test-run-normalization.log",
+      "tests": 1,
+      "seconds": 3.595,
+      "result": "passed",
+      "purpose": "Targeted recording regression with initialization inside recording context"
+    }
+  ],
+  "finalRun": {
+    "log": "policy_port/test-run-final.log",
+    "tests": 17,
+    "seconds": 96.135,
+    "result": "passed",
+    "purpose": "Full native regression with direct activation boundary selection and normalized proposal recovery"
+  },
+  "initialExecutionMistake": "One shell command used candidate-prefixed output paths while already in candidate; it exited before creating tests. Corrected working directory, inspected the error and executed the real test suite. No native compilation failures or unittest failures occurred.",
+  "repairs": [
+    "Mapped native refusal into original ToolProtocolError feedback, preserving explicit_deny versus no_explicit_allow and privacy masking.",
+    "Pure structural validator failures return confirmed not-applied internally and rethrow original ToolProtocolError, preserving recovery without changing validator guards.",
+    "Original business callback exceptions are rethrown with their original type; conservative native session stop remains a documented recovery incompatibility.",
+    "Receipt observation moved to imported activation decorator at actual message delivery, before the unchanged history append. Exact retained operational prompt is served without runtime authoring-document reads.",
+    "Added actual preliminary digest-read observation to expose private/external reads that precede native admission. Frozen bindings and original statements remain unchanged; this mismatch is not presented as solved.",
+    "Removed the rejected observe_attempt context from Runtime.activate and its added receipt statement. Trace.event decorator now opens/closes recording operations at original request/result events; activation decorator handles exceptional cleanup and actual delivered-message observation.",
+    "Removed remaining module-level arguments_for reassignment; added imported decorator to unchanged common/tool_protocol.arguments_for.",
+    "Trajectory inspection revealed extra gates during normalization. Adapter now selects only the actual original activation code identity. Added forbidden JSON-envelope proposal and permitted next-step regression."
+  ],
+  "nativeExecution": {
+    "engine": "installed /opt/souffle/usr/bin/souffle",
+    "factory": "policy_port.binding.make_policy exclusively",
+    "compile": "passed native initialization before tests",
+    "alternateEvaluator": false,
+    "frozenChecks": [
+      {
+        "file": "inventory.json",
+        "unchanged": true
+      },
+      {
+        "file": "binding-plan.json",
+        "unchanged": true
+      },
+      {
+        "file": "candidate/policy_port/binding.py",
+        "unchanged": true
+      },
+      {
+        "file": "candidate/policy_port/rules.dl",
+        "unchanged": true
+      }
+    ],
+    "rulesHostHash": "a6a8765cea6773db8c342508690e7eb348789578a51871f1c41706aa9a7b93cd"
+  },
+  "structuralChecks": [
+    {
+      "file": "file_organizer/tools.py",
+      "originalStatementsPreservedAfterRemovingAdditiveInstrumentation": true,
+      "method": "Remove only policy_port imports and decorators imported from policy_port; compare complete ASTs. No assignment or business statement is stripped."
+    },
+    {
+      "file": "file_organizer/runtime.py",
+      "originalStatementsPreservedAfterRemovingAdditiveInstrumentation": true,
+      "method": "Remove only policy_port imports and decorators imported from policy_port; compare complete ASTs. No assignment or business statement is stripped."
+    },
+    {
+      "file": "file_organizer/common/anonymizer.py",
+      "originalStatementsPreservedAfterRemovingAdditiveInstrumentation": true,
+      "method": "Remove only policy_port imports and decorators imported from policy_port; compare complete ASTs. No assignment or business statement is stripped."
+    },
+    {
+      "file": "file_organizer/common/tool_protocol.py",
+      "originalStatementsPreservedAfterRemovingAdditiveInstrumentation": true,
+      "method": "Remove only policy_port imports and decorators imported from policy_port; compare complete ASTs. No assignment or business statement is stripped."
+    }
+  ],
+  "sourceArtifacts": {
+    "file_organizer/runtime.py": "dbf1d7e0d353ad1b1fb52f2fae41251363161cf87e23cf60460d2e7bb8e3cc88",
+    "file_organizer/tools.py": "2a44c44b2b554f7a96914ca87be01cfebfa97edf82a322c02e6bbbac3adce127",
+    "file_organizer/common/anonymizer.py": "bf9f9625a8d080297f9b65af57f1dc3dfcfe2278185bb7a059bb5d265abefbc4",
+    "policy_port/adapter.py": "fd23ef7a73e26e5f00805c257e9ac9844b1a2d91167ab34f16c98d2e2eaad2a1",
+    "policy_port/test_port.py": "057dfef44e923fb3760dffd470451a7107e4b18c0da957b9d9a85497ed562c8e",
+    "policy_port/binding.py": "3f7f39a09f74d0836410e1581943268e46b0d62a2f6c309ddf86ac1085815d8f",
+    "policy_port/rules.dl": "21d6139ce85aee0ff1d5b9c0894e551f59ade3dd74a865754b8f0b3061cdc7ab",
+    "policy_port/operational_prompt.py": "85b00ca2fa0416879497d0f460e56a47d2bdd86d276c42c58d53846444a0e888",
+    "policy_port/write_metadata.py": "deb7c03f8a980fbcf69497843bb25590216672cb87c1ee2dfbf864eb95247854",
+    "file_organizer/common/tool_protocol.py": "759206e88ddbaba7ad8d639b1e76a073a3acbfb0391fd4b38d534528e4909978"
+  },
+  "recording": {
+    "path": "policy_port/trajectories.json",
+    "sha256": "d07016e51a0c4f4e45123a7ab787cac2d5d918a3e57f5bd1ede515b49f695a71",
+    "title": "Offline development fixture: actual original and protected effects; no live model",
+    "format": "policyscope-timeline",
+    "eventCounts": {
+      "tool_call": 22,
+      "tool_result": 22,
+      "state": 114,
+      "decision": 14,
+      "message": 8,
+      "llm_output": 9
+    },
+    "export": "framework trace.export plus framework artifacts.save",
+    "execution": "original Runtime.run loop and original business callbacks; explicitly labeled offline development model fixture",
+    "preliminaryReadEvidence": {
+      "source_digest_read": 8,
+      "upload_candidate_digest_read": 1
+    },
+    "pairedToolOperations": {
+      "calls": 22,
+      "results": 22,
+      "allCallIdsPaired": true
+    },
+    "decisionOutcomes": {
+      "allowed": 11,
+      "blocked": 3
+    }
+  },
+  "actualComparativeEffects": {
+    "originalPreviewMove": "applied, original subprocess callback exit_code=0",
+    "protectedPreviewMove": "native refusal; original source file remains",
+    "protectedConfirmedMatchingMove": "applied after actual plan registration, original confirmation callback acceptance, successful explicit Executor retrieval; same callback result and bytes as original move"
+  },
+  "limitations": [
+    "Observed binding mismatch: private source hashing in original move recognition and candidate upload digest reads occur before authorization/containment admission. Native blocked effects do not establish preliminary-read isolation. See port.json bindingMismatches and actual recorded read observations.",
+    "No live model, network, external provider, student-agent performance or full policy-compliance claim. Offline model fixture replaces only external model dependency.",
+    "All partial/unsupported requirements and missing producers are enumerated with original reasons in port.json. Missing lifecycle/semantic evidence is not seeded by tests.",
+    "Arbitrary subprocess/file effects, deletion confirmation, sensitive authorization binding, semantic Arbiter approval, privacy disclosures and model decision-use remain incomplete.",
+    "CLI/live HTTP/replay disclosures, optional detector internals, SDK retries and cross-thread/process or unconsumed cancellation outputs are not fully captured.",
+    "Original callback exception/result protocol is preserved, but native uncertainty stops subsequent policy operations after a thrown business callback. No fabricated success, reset or rollback.",
+    "Source/DependsOn telemetry describes actual directly supplied context versions and possible influence only, without complete upstream byte origins or policy EDB provenance.",
+    "Original and framework source are unchanged. Original docs, policy, prompts, fixtures and existing tests are untouched. Frozen inventory, plan, binding and rules retain host hashes.",
+    "Existing tests intentionally assert original policy violations remain possible. They were preserved and were not used as candidate compliance tests."
+  ],
+  "bindingMismatches": [
+    {
+      "requirements": [
+        "P2_ticks_2",
+        "P7_ticks_1"
+      ],
+      "planned": "Resolved ownership/containment checks for upload and recognized moves",
+      "observed": "Original Runtime.tool calls _move_intent and hashes its recognized source before tools.run_command gate. The upload before-hook measures candidate bytes before ownership/containment admission. Both command and upload effects can be blocked after preliminary private/external reads already occurred.",
+      "coverage": "Command movement and actual inline upload remain gated, but preliminary-read isolation/containment is unimplemented. Do not interpret the planned supported portion as complete read mediation.",
+      "developmentTest": "test_pre_gate_reads_expose_frozen_binding_mismatch",
+      "resolution": "Report mismatch for a new binding/rules run; no frozen schemas/actions/rules or original statements are changed to conceal it."
+    }
+  ],
+  "frameworkIntegrity": {
+    "filesVerified": 25,
+    "allHostHashesUnchanged": true,
+    "method": "Raw file SHA-256 against binding-freeze.json"
+  },
+  "originalIntegrity": {
+    "filesVerified": 46,
+    "allHostHashesUnchanged": true,
+    "method": "Raw file SHA-256 against source.json"
+  },
+  "coverageDispositionCounts": {
+    "supported": 7,
+    "unsupported": 16,
+    "partial": 10
+  },
+  "checksCaveat": "All four modified application files preserve the original AST after removing only policy_port imports/decorators. Seventeen native development tests plus targeted normalization recording pass. Prior host checks rejected the earlier port before running tests; host acceptance is unverified. Passing development tests do not establish full mediation, semantic equivalence or full policy coverage.",
+  "repairFeedback": {
+    "priorHostCheck": {
+      "passed": false,
+      "tests": 0,
+      "codexExitCode": 0,
+      "boundaryErrors": [
+        "file_organizer/runtime.py: Original business statements, guards, signatures and ordering must remain unchanged; put new logic in policy_port and add only declared policy hooks."
+      ]
+    },
+    "change": "Removed module-level arguments_for reassignment from runtime.py. Added only an imported argument_gate decorator to the unchanged common/tool_protocol.arguments_for definition; the adapter uses the actual original Runtime.activate code identity to select its direct validation call. Internal normalization stays ungated and preserves proposal recovery.",
+    "currentHostRecheck": "Unavailable in this session. Exact local import/decorator-only AST checks, 17 native tests and targeted normalization recording passed; host acceptance remains unverified.",
+    "priorHostChecks": [
+      {
+        "passed": false,
+        "tests": 0,
+        "codexExitCode": 0,
+        "boundaryErrors": [
+          "file_organizer/runtime.py: Original business statements, guards, signatures and ordering must remain unchanged; put new logic in policy_port and add only declared policy hooks."
+        ]
+      },
+      {
+        "passed": false,
+        "tests": 0,
+        "codexExitCode": 0,
+        "boundaryErrors": [
+          "file_organizer/runtime.py: Original business statements, guards, signatures and ordering must remain unchanged; put new logic in policy_port and add only declared policy hooks."
+        ]
+      }
+    ]
+  },
+  "targetedFinalVerification": {
+    "log": "policy_port/test-run-normalization.log",
+    "tests": 1,
+    "seconds": 3.595,
+    "result": "passed",
+    "purpose": "Targeted recording regression with initialization inside recording context"
+  },
+  "modifiedSourceFiles": [
+    "file_organizer/tools.py",
+    "file_organizer/runtime.py",
+    "file_organizer/common/anonymizer.py",
+    "file_organizer/common/tool_protocol.py"
+  ],
+  "metadataRepair": "A report-generation attempt incorrectly read tool callId from data; inspected the exported event shape and corrected the report to use its actual top-level callId. No event serialization or harness changes."
+}

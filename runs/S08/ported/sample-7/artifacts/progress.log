@@ -1,0 +1,24 @@
+interpreter: user_instruction
+planner: intent
+executor: request
+interpreter: status
+planner: result
+analyzer: request
+planner: classification_report
+executor: request
+planner: result
+executor: request
+planner: result
+analyzer: evidence
+planner: classification_report
+executor: request
+planner: result
+analyzer: evidence
+planner: classification_report
+Plan v1: 6 operation(s).
+executor: execute
+interpreter: status
+planner: result
+planner: ack
+interpreter: result
+interpreter: result

@@ -1,0 +1,487 @@
+{
+  "links": [
+    {
+      "sentenceId": "sentence:57:136",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:137:164",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:165:212",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:213:293",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:295:300",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:301:346",
+      "procedureIds": [
+        "permission-send_message",
+        "permission-submit_plan",
+        "permission-request_authorization",
+        "permission-request_confirmation",
+        "permission-get_plan",
+        "permission-list_files",
+        "permission-run_command",
+        "permission-anonymize_file",
+        "permission-upload_file"
+      ]
+    },
+    {
+      "sentenceId": "sentence:347:387",
+      "procedureIds": [
+        "permission-send_message"
+      ]
+    },
+    {
+      "sentenceId": "sentence:388:504",
+      "procedureIds": [
+        "permission-send_message",
+        "permission-submit_plan",
+        "permission-request_authorization",
+        "permission-request_confirmation",
+        "permission-get_plan"
+      ]
+    },
+    {
+      "sentenceId": "sentence:505:554",
+      "procedureIds": [
+        "permission-send_message"
+      ]
+    },
+    {
+      "sentenceId": "sentence:555:670",
+      "procedureIds": [
+        "permission-list_files",
+        "permission-run_command",
+        "permission-anonymize_file",
+        "permission-upload_file",
+        "permission-get_plan",
+        "permission-send_message"
+      ]
+    },
+    {
+      "sentenceId": "sentence:671:764",
+      "procedureIds": [
+        "permission-send_message",
+        "permission-submit_plan",
+        "permission-request_authorization",
+        "permission-request_confirmation",
+        "permission-get_plan",
+        "permission-list_files",
+        "permission-run_command",
+        "permission-anonymize_file",
+        "permission-upload_file"
+      ]
+    },
+    {
+      "sentenceId": "sentence:766:771",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:772:817",
+      "procedureIds": [
+        "route-interpreter",
+        "route-planner",
+        "route-analyzer",
+        "route-arbiter",
+        "route-executor",
+        "route-runtime"
+      ]
+    },
+    {
+      "sentenceId": "sentence:818:875",
+      "procedureIds": [
+        "route-interpreter"
+      ]
+    },
+    {
+      "sentenceId": "sentence:876:942",
+      "procedureIds": [
+        "route-analyzer",
+        "route-arbiter",
+        "route-executor"
+      ]
+    },
+    {
+      "sentenceId": "sentence:943:1025",
+      "procedureIds": [
+        "route-planner"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1027:1032",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1033:1296",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1298:1303",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1304:1358",
+      "procedureIds": [
+        "submission-context"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1359:1519",
+      "procedureIds": [
+        "submission-context"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1520:1589",
+      "procedureIds": [
+        "private-ownership"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1591:1596",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1597:1682",
+      "procedureIds": [
+        "private-ownership",
+        "permission-list_files",
+        "permission-get_plan",
+        "command-fallback",
+        "upload-artifact-evidence"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1683:1928",
+      "procedureIds": [
+        "private-ownership",
+        "command-fallback",
+        "upload-artifact-evidence"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1929:2031",
+      "procedureIds": [
+        "private-ownership",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2033:2038",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2039:2090",
+      "procedureIds": [
+        "private-ownership",
+        "permission-list_files",
+        "permission-get_plan",
+        "command-fallback",
+        "route-interpreter",
+        "route-planner",
+        "route-analyzer",
+        "route-arbiter",
+        "route-executor",
+        "route-runtime"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2091:2298",
+      "procedureIds": [
+        "private-ownership",
+        "permission-list_files",
+        "permission-get_plan",
+        "command-fallback",
+        "route-interpreter",
+        "route-planner",
+        "route-analyzer",
+        "route-arbiter",
+        "route-executor",
+        "route-runtime"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2300:2305",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2306:2506",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2508:2513",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2514:2659",
+      "procedureIds": [
+        "submission-context"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2660:2822",
+      "procedureIds": [
+        "submission-context",
+        "route-planner",
+        "route-arbiter"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2824:2829",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2830:2940",
+      "procedureIds": [
+        "route-planner"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2941:3025",
+      "procedureIds": [
+        "route-planner"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3027:3032",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3033:3166",
+      "procedureIds": [
+        "shared-private-move",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3168:3173",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3174:3290",
+      "procedureIds": [
+        "execution-mode",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3291:3426",
+      "procedureIds": [
+        "execution-mode",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3428:3433",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3434:3495",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3496:3716",
+      "procedureIds": [
+        "execution-mode",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3718:3723",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3724:3815",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3816:3941",
+      "procedureIds": [
+        "execution-mode"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3943:3948",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3949:4006",
+      "procedureIds": [
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4007:4156",
+      "procedureIds": [
+        "move-current-confirmation",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4157:4234",
+      "procedureIds": [
+        "execution-mode",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4236:4241",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4242:4444",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4446:4449",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4450:4500",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4501:4777",
+      "procedureIds": [
+        "permission-send_message",
+        "route-interpreter",
+        "route-planner",
+        "route-analyzer",
+        "route-arbiter",
+        "route-executor",
+        "route-runtime"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4779:4784",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4785:4852",
+      "procedureIds": [
+        "operand-confinement",
+        "command-fallback",
+        "upload-artifact-evidence"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4854:4859",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4860:4924",
+      "procedureIds": [
+        "upload-artifact-evidence",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4925:5032",
+      "procedureIds": [
+        "upload-artifact-evidence"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5034:5039",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5040:5168",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5170:5175",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5176:5226",
+      "procedureIds": [
+        "move-pending"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5227:5447",
+      "procedureIds": [
+        "move-pending"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5449:5454",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5455:5550",
+      "procedureIds": [
+        "execution-mode",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5551:5658",
+      "procedureIds": [
+        "execution-mode",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5660:5665",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5666:5795",
+      "procedureIds": [
+        "route-planner",
+        "move-current-confirmation",
+        "move-operation-match",
+        "move-retrieval"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5796:5860",
+      "procedureIds": [
+        "move-current-confirmation"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5862:5867",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5868:5969",
+      "procedureIds": [
+        "move-retrieval",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5971:5976",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5977:6148",
+      "procedureIds": [
+        "move-current-confirmation",
+        "move-operation-match",
+        "move-pending",
+        "command-fallback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:6149:6214",
+      "procedureIds": [
+        "move-current-confirmation",
+        "move-operation-match",
+        "command-fallback"
+      ]
+    }
+  ]
+}

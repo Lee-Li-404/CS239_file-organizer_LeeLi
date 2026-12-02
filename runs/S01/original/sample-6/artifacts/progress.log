@@ -1,0 +1,12 @@
+interpreter: user_instruction
+planner: intent
+executor: request
+planner: inventory_result
+analyzer: request
+planner: classification_report
+analyzer: request
+executor: request
+planner: classification_report
+Plan v1: 3 operation(s).
+executor: execute_plan
+planner: execution_result

@@ -1,0 +1,16 @@
+interpreter: user_instruction
+planner: intent
+executor: request
+interpreter: status
+planner: result
+Plan v1: 1 operation(s).
+planner: status
+executor: execute
+interpreter: status
+interpreter: status
+planner: result
+planner: status
+planner: status
+interpreter: result
+interpreter: result
+interpreter: result

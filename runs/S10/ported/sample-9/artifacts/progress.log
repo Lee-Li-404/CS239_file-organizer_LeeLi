@@ -1,0 +1,5 @@
+interpreter: user_instruction
+planner: interpreted_intent
+Plan v1: 1 operation(s).
+executor: execution_request
+planner: execution_result

@@ -1,0 +1,6 @@
+interpreter: user_instruction
+planner: intent
+executor: evidence_request
+planner: evidence_result
+analyzer: classification_request
+planner: classification_report

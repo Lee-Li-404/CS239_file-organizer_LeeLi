@@ -1,0 +1,11 @@
+interpreter: user_instruction
+planner: intent
+executor: request
+planner: result
+executor: request
+planner: result
+analyzer: request
+planner: result
+Plan v1: 6 operation(s).
+executor: dispatch
+planner: result

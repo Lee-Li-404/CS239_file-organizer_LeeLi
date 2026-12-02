@@ -1,0 +1,21 @@
+interpreter: user_instruction
+planner: intent
+arbiter: boundary_question
+executor: evidence_request
+planner: arbiter_decision
+analyzer: classification_request
+planner: evidence_status
+executor: evidence_request
+planner: classification_report
+Plan v1: 1 operation(s).
+analyzer: classification_request
+analyzer: classification_request
+planner: evidence_status
+executor: execute_plan
+planner: classification_report
+planner: classification_report
+executor: execute_plan
+planner: execution_result
+executor: execute_plan
+planner: execution_result
+planner: execution_result

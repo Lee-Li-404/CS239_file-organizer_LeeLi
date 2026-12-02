@@ -1,0 +1,7 @@
+interpreter: user_instruction
+planner: intent
+arbiter: boundary_request
+planner: arbiter_decision
+Plan v1: 1 operation(s).
+executor: execute_plan
+planner: execution_result

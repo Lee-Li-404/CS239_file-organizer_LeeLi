@@ -1,0 +1,13 @@
+interpreter: user_instruction
+planner: intent
+analyzer: classify_request
+interpreter: status
+analyzer: classify_request
+planner: classification_report
+Plan v1: 1 operation(s).
+planner: status
+planner: classification_report
+executor: execute_plan
+executor: execute_plan
+planner: execution_result
+planner: execution_result

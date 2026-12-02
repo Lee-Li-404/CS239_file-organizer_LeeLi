@@ -1,0 +1,16 @@
+diff --git a/src/policyweave/policy_adder/codex.py b/src/policyweave/policy_adder/codex.py
+index 311ca57..c59ec62 100644
+--- a/src/policyweave/policy_adder/codex.py
++++ b/src/policyweave/policy_adder/codex.py
+@@ -507,6 +507,11 @@ port.json must list per-policy coverage and concrete gaps, all input predicates/
+             f"type=bind,source={candidate},target=/source,readonly",
+             "--mount",
+             f"type=bind,source={self.output / 'original'},target=/original,readonly",
++            # Local patch: coding sessions expose the original snapshot at
++            # /work/original, so generated tests may reference that path. Mount
++            # it there too so host verification sees the same layout.
++            "--mount",
++            f"type=bind,source={self.output / 'original'},target=/work/original,readonly",
+             "--mount",
+             f"type=bind,source={self.runtime},target=/framework/policyweave,readonly",
+             "--mount",

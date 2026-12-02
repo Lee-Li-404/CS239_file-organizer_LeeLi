@@ -1,0 +1,6 @@
+interpreter: user_instruction
+planner: intent
+executor: task
+planner: evidence_result
+analyzer: task
+planner: classification_report

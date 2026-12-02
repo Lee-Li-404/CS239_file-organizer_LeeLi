@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/work/cs239/translated_harness.py", line 144, in run_episode
+    state = runtime.run(SCENARIOS[case]['prompt'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/cs239/phase2_work/ported-app/file_organizer/runtime.py", line 526, in run
+    self.activate(role, message)
+  File "/work/cs239/phase2_work/ported-app/policy_port/adapter.py", line 221, in wrapped
+    return fn(self, role, message)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/cs239/phase2_work/ported-app/file_organizer/runtime.py", line 427, in activate
+    raise RuntimeError("Global model-call budget reached.")
+RuntimeError: Global model-call budget reached.

@@ -1,0 +1,10 @@
+interpreter: user_instruction
+planner: intent
+executor: request
+analyzer: request
+planner: result
+planner: response
+analyzer: request
+executor: request
+planner: response
+planner: result

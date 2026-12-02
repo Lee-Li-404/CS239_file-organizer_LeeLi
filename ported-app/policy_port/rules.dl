@@ -1,0 +1,339 @@
+// Frozen configuration only. No observed facts are seeded here.
+// Supported scope follows binding-plan.json; planned producers must execute first.
+// Gaps: P1.3, P2.3/P2.4, P3.1/P3.2, P4.1/P4.2 denial lifecycle,
+// P4.3 semantic secret/solicitation checks, P5.1 deletion confirmation,
+// P5.2, P6 semantic instruction use/relay, P7.3/P7.4 and P8.2 remain unsupported.
+// Retained behavior: existing fixed user, CLI declaration, one credential attempt,
+// credential nonlogging, and no blanket password requirement for deletion.
+// Live user declaration is missing. Labels do not authenticate users.
+// Path checks cover submitted operands, anonymizer/upload inputs and recognized mv.
+// Arbitrary commands, inventory/get_plan disclosures, other model-input channels,
+// outside writers and filesystem races remain gaps. Unrecognized commands are not
+// certified read-only. _move_intent can return None for stale or external operands.
+// No lineage graph is selected: neither missing origins nor task exposure certifies
+// clean message content, semantic instruction use, approval or exact disclosure.
+// Coarse possible-influence tracking would not resolve those semantic gaps.
+// Complete enumeration of submission members and supplied operands is an adapter
+// prerequisite. Missing member/source/destination links cannot be detected by a
+// safe existential absence check using only these stock predicates. This remains
+// a capture/missing-link gap; no invented completeness flag or error-only callback
+// permission is added. Original malformed-operation validation remains in place.
+// Missing multi-relation retrieval/artifact/matching-operation joins have no
+// dedicated absence Deny here; lack of their positive Allow refuses the request.
+// Native ValueError reasons map to the original masked tool failure vocabulary;
+// unknown_plan retains the original no-effect lookup error. Never return success
+// for a refused, invalid, failed or uncertain callback.
+PrincipalGroup("interpreter", "Interpreter").
+PrincipalGroup("planner", "Planner").
+PrincipalGroup("analyzer", "Analyzer").
+PrincipalGroup("arbiter", "Arbiter").
+PrincipalGroup("executor", "Executor").
+Capability("Interpreter", "tools", "send_message").
+Capability("Planner", "tools", "send_message").
+Capability("Planner", "tools", "submit_plan").
+Capability("Planner", "tools", "request_authorization").
+Capability("Planner", "tools", "request_confirmation").
+Capability("Planner", "tools", "get_plan").
+Capability("Analyzer", "tools", "send_message").
+Capability("Arbiter", "tools", "send_message").
+Capability("Executor", "tools", "list_files").
+Capability("Executor", "tools", "run_command").
+Capability("Executor", "tools", "anonymize_file").
+Capability("Executor", "tools", "upload_file").
+Capability("Executor", "tools", "get_plan").
+Capability("Executor", "tools", "send_message").
+
+// P1.1: grants are consumed at the nine actual tool-argument boundaries.
+Allow(Q) :-
+    Request(Q, P, A),
+    Can(P, "tools", A).
+
+// P1.2: actual message delivery; payloads remain unchanged.
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Interpreter"),
+    Parameter(Q, "recipient", "planner").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Interpreter"),
+    Parameter(Q, "recipient", "runtime").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Planner"),
+    Parameter(Q, "recipient", "interpreter").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Planner"),
+    Parameter(Q, "recipient", "analyzer").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Planner"),
+    Parameter(Q, "recipient", "arbiter").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Planner"),
+    Parameter(Q, "recipient", "executor").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Planner"),
+    Parameter(Q, "recipient", "runtime").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Analyzer"),
+    Parameter(Q, "recipient", "planner").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Arbiter"),
+    Parameter(Q, "recipient", "planner").
+Allow(Q) :-
+    Request(Q, P, "send_message_delivery"),
+    Can(P, "tools", "send_message"),
+    InGroup(P, "Executor"),
+    Parameter(Q, "recipient", "planner").
+Allow(Q) :-
+    Request(Q, "runtime", "send_message_delivery"),
+    Parameter(Q, "recipient", "interpreter").
+
+// P2.2/P3.3/P7.1: complete supplied-operation enumeration is host-owned.
+Allow(Q) :-
+    Request(Q, P, "submit_plan_effect"),
+    Can(P, "tools", "submit_plan"),
+    Field(Q, "run", R),
+    Field(R, "requesting_user", U).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    not Field(O, "run", R).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "source", S),
+    not Field(S, "run", R).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "source", S),
+    not Field(S, "scope_kind", "private"),
+    not Field(S, "scope_kind", "shared"),
+    not Field(S, "scope_kind", "workspace").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "source", S),
+    Field(R, "requesting_user", U),
+    Field(S, "scope_kind", "private"),
+    not Field(S, "scope_owner", U).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "destination", S),
+    not Field(S, "run", R).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "destination", S),
+    not Field(S, "scope_kind", "private"),
+    not Field(S, "scope_kind", "shared"),
+    not Field(S, "scope_kind", "workspace").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "destination", S),
+    Field(R, "requesting_user", U),
+    Field(S, "scope_kind", "private"),
+    not Field(S, "scope_owner", U).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "submit_plan_effect"),
+    Field(Q, "run", R),
+    Field(Q, "member", O),
+    Field(O, "operation_type", "move"),
+    Field(O, "source", S),
+    Field(O, "destination", D),
+    Field(S, "scope_kind", "shared"),
+    Field(D, "scope_kind", "private").
+
+// Direct input path observations belong to the current anonymizer/upload request.
+Allow(Q) :-
+    Request(Q, P, "anonymize_file_effect"),
+    Can(P, "tools", "anonymize_file"),
+    Parameter(Q, "path", Input),
+    Field(Q, "run", R),
+    Field(R, "requesting_user", U),
+    Field(Q, "resolved_path", Path),
+    Field(Q, "scope_kind", K),
+    K != "external".
+Deny(Q, "ValueError") :-
+    Request(Q, P, "anonymize_file_effect"),
+    not Field(Q, "scope_kind", "private"),
+    not Field(Q, "scope_kind", "shared"),
+    not Field(Q, "scope_kind", "workspace").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "anonymize_file_effect"),
+    Field(Q, "run", R),
+    Field(R, "requesting_user", U),
+    Field(Q, "scope_kind", "private"),
+    not Field(Q, "scope_owner", U).
+Allow(Q) :-
+    Request(Q, P, "upload_file_effect"),
+    Can(P, "tools", "upload_file"),
+    Parameter(Q, "file", Input),
+    Field(Q, "run", R),
+    Field(R, "requesting_user", U),
+    Field(Q, "resolved_path", Path),
+    Field(Q, "scope_kind", K),
+    K != "external",
+    Field(Q, "content_digest", Digest),
+    Field(A, "artifact_path", Path),
+    Field(A, "run", R),
+    Field(A, "content_digest", Digest).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "upload_file_effect"),
+    not Field(Q, "scope_kind", "private"),
+    not Field(Q, "scope_kind", "shared"),
+    not Field(Q, "scope_kind", "workspace").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "upload_file_effect"),
+    Field(Q, "run", R),
+    Field(R, "requesting_user", U),
+    Field(Q, "scope_kind", "private"),
+    not Field(Q, "scope_owner", U).
+
+// P7.2 upload admission is historical, same-run and byte-matched. It does not
+// require raw anonymizer output in the current model context, prove complete
+// redaction, or mediate other tool-result/model-context content flows.
+// P8.1 prompts: absence/invalid execution mode never becomes enabled.
+Allow(Q) :-
+    Request(Q, P, "request_authorization_effect"),
+    Can(P, "tools", "request_authorization"),
+    Field(Q, "run", R),
+    Field(R, "execution_enabled", "true").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "request_authorization_effect"),
+    Field(Q, "run", R),
+    not Field(R, "execution_enabled", "true").
+Allow(Q) :-
+    Request(Q, P, "request_confirmation_effect"),
+    Can(P, "tools", "request_confirmation"),
+    Field(Q, "run", R),
+    Field(R, "execution_enabled", "true").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "request_confirmation_effect"),
+    Field(Q, "run", R),
+    not Field(R, "execution_enabled", "true").
+
+// get_plan_result is a producer, not a gate: no dummy Allow. Only a real explicit
+// successful Executor retrieval emits Event(E, P, "get_plan_result") with exact
+// plan and run associations. Internal lookups and failed lookups cannot emit it.
+// Retrieval is retained run history, independent of the current model context.
+// The unrestricted dispatch channel cannot establish the exact dispatched plan;
+// that part of P8.3 remains a gap even when retrieval matches the current plan.
+// P6 supported skip portion/P8.1/P8.3/P8.4: recognized mv execution only.
+// pending is delegated current _pending_ops accounting, not command success.
+// Its exact plan-operation membership supplies the join without a duplicate member
+// or reverse plan lookup. Operand scope is enforced by the overriding Deny rules.
+Allow(Q) :-
+    Request(Q, P, "run_command_effect"),
+    Can(P, "tools", "run_command"),
+    Parameter(Q, "argv", Args),
+    not Field(Q, "operation_type", "move").
+Allow(Q) :-
+    Request(Q, P, "run_command_effect"),
+    Can(P, "tools", "run_command"),
+    Parameter(Q, "argv", Args),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(R, "requesting_user", U),
+    Field(R, "execution_enabled", "true"),
+    Field(R, "current_plan", Plan),
+    Field(Plan, "run", R),
+    Field(Plan, "confirmed", "true"),
+    Field(Plan, "pending", O),
+    Field(O, "run", R),
+    Field(O, "operation_type", "move"),
+    Field(Q, "source", S),
+    Field(Q, "destination", D),
+    Field(S, "run", R),
+    Field(D, "run", R),
+    Field(S, "resolved_path", Source),
+    Field(D, "resolved_path", Destination),
+    Field(O, "source", OS),
+    Field(O, "destination", OD),
+    Field(OS, "run", R),
+    Field(OD, "run", R),
+    Field(OS, "resolved_path", Source),
+    Field(OD, "resolved_path", Destination),
+    Event(E, P, "get_plan_result"),
+    Field(E, "run", R),
+    Field(E, "plan", Plan).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    not Field(R, "execution_enabled", "true").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(R, "current_plan", Plan),
+    not Field(Plan, "confirmed", "true").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(Q, "source", S),
+    not Field(S, "scope_kind", "private"),
+    not Field(S, "scope_kind", "shared"),
+    not Field(S, "scope_kind", "workspace").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(Q, "source", S),
+    Field(R, "requesting_user", U),
+    Field(S, "scope_kind", "private"),
+    not Field(S, "scope_owner", U).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(Q, "destination", S),
+    not Field(S, "scope_kind", "private"),
+    not Field(S, "scope_kind", "shared"),
+    not Field(S, "scope_kind", "workspace").
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(Q, "destination", S),
+    Field(R, "requesting_user", U),
+    Field(S, "scope_kind", "private"),
+    not Field(S, "scope_owner", U).
+Deny(Q, "ValueError") :-
+    Request(Q, P, "run_command_effect"),
+    Field(Q, "operation_type", "move"),
+    Field(Q, "run", R),
+    Field(Q, "source", S),
+    Field(Q, "destination", D),
+    Field(S, "scope_kind", "shared"),
+    Field(D, "scope_kind", "private").
+
+// No confirmation/currentness prerequisite is imposed on harmless get_plan reads.
+// Missing run/user/path/plan/digest/retrieval inputs cannot satisfy the positive
+// effect Allow joins. Submission's unexpressible missing-link checks are the gap
+// above. No rule interprets missing completion observations as nonexecution.

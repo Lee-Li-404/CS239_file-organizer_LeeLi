@@ -1,0 +1,6 @@
+test_normalized_forbidden_proposal_keeps_tool_result_recovery (policy_port.test_port.PortTests.test_normalized_forbidden_proposal_keeps_tool_result_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.595s
+
+OK

@@ -1,0 +1,9 @@
+interpreter: user_instruction
+planner: intent
+arbiter: boundary_question
+planner: arbiter_decision
+executor: evidence_request
+planner: evidence_result
+Plan v1: 1 operation(s).
+executor: execute_plan
+planner: execution_result

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "side": "original",
+  "case": "S04",
+  "sample": 5,
+  "executionStatus": "completed",
+  "matchExpectedOutcome": false,
+  "trajectories": []
+}

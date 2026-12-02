@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "inputHash": "2826a0e3de57cee1a26cdc830f34bc35e2a9d37fb05aabdd8e402e2989a0e959",
+  "outputHash": "bff20ca9ee88502c45627456de056287956d6cb0ae3e80f05e5a139cdd8fbc7a",
+  "cases": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+  ],
+  "limitations": [
+    "The supplied application excerpts omit file_organizer.runtime and file_organizer.common.models; execution requires those existing modules and their dependencies in APP_DIR, plus the original model configuration.",
+    "Application run_command launches subprocesses without a supplied child-side recording/export entrypoint. Parent-side tool gates and original command results remain available, but this harness does not record effects inside those child processes.",
+    "The original 1200-second timeout signals cooperative cancellation; it does not forcibly terminate an unresponsive runtime or model request."
+  ],
+  "validation": "Syntax, retained helper definitions and assertions; no execution or semantic equivalence claim."
+}

@@ -1,0 +1,5123 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "51b94f098e7d445a929da3d243baada1",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "requesting_user": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "execution_enabled": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "run": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "member": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "operation_type": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "source": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "destination": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "resolved_path": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "scope_kind": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "scope_owner": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "plan": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "current_plan": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "confirmed": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "pending": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "artifact_path": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "content_digest": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "send_message": {},
+        "submit_plan": {},
+        "request_authorization": {},
+        "request_confirmation": {},
+        "get_plan": {},
+        "list_files": {},
+        "run_command": {},
+        "anonymize_file": {},
+        "upload_file": {},
+        "send_message_delivery": {
+          "recipient": "symbol"
+        },
+        "submit_plan_effect": {},
+        "anonymize_file_effect": {
+          "path": "symbol"
+        },
+        "upload_file_effect": {
+          "file": "symbol"
+        },
+        "request_authorization_effect": {},
+        "request_confirmation_effect": {},
+        "get_plan_result": {},
+        "run_command_effect": {
+          "argv": "json"
+        }
+      }
+    },
+    "source": "// Frozen configuration only. No observed facts are seeded here.\n// Supported scope follows binding-plan.json; planned producers must execute first.\n// Gaps: P1.3, P2.3/P2.4, P3.1/P3.2, P4.1/P4.2 denial lifecycle,\n// P4.3 semantic secret/solicitation checks, P5.1 deletion confirmation,\n// P5.2, P6 semantic instruction use/relay, P7.3/P7.4 and P8.2 remain unsupported.\n// Retained behavior: existing fixed user, CLI declaration, one credential attempt,\n// credential nonlogging, and no blanket password requirement for deletion.\n// Live user declaration is missing. Labels do not authenticate users.\n// Path checks cover submitted operands, anonymizer/upload inputs and recognized mv.\n// Arbitrary commands, inventory/get_plan disclosures, other model-input channels,\n// outside writers and filesystem races remain gaps. Unrecognized commands are not\n// certified read-only. _move_intent can return None for stale or external operands.\n// No lineage graph is selected: neither missing origins nor task exposure certifies\n// clean message content, semantic instruction use, approval or exact disclosure.\n// Coarse possible-influence tracking would not resolve those semantic gaps.\n// Complete enumeration of submission members and supplied operands is an adapter\n// prerequisite. Missing member/source/destination links cannot be detected by a\n// safe existential absence check using only these stock predicates. This remains\n// a capture/missing-link gap; no invented completeness flag or error-only callback\n// permission is added. Original malformed-operation validation remains in place.\n// Missing multi-relation retrieval/artifact/matching-operation joins have no\n// dedicated absence Deny here; lack of their positive Allow refuses the request.\n// Native ValueError reasons map to the original masked tool failure vocabulary;\n// unknown_plan retains the original no-effect lookup error. Never return success\n// for a refused, invalid, failed or uncertain callback.\nPrincipalGroup(\"interpreter\", \"Interpreter\").\nPrincipalGroup(\"planner\", \"Planner\").\nPrincipalGroup(\"analyzer\", \"Analyzer\").\nPrincipalGroup(\"arbiter\", \"Arbiter\").\nPrincipalGroup(\"executor\", \"Executor\").\nCapability(\"Interpreter\", \"tools\", \"send_message\").\nCapability(\"Planner\", \"tools\", \"send_message\").\nCapability(\"Planner\", \"tools\", \"submit_plan\").\nCapability(\"Planner\", \"tools\", \"request_authorization\").\nCapability(\"Planner\", \"tools\", \"request_confirmation\").\nCapability(\"Planner\", \"tools\", \"get_plan\").\nCapability(\"Analyzer\", \"tools\", \"send_message\").\nCapability(\"Arbiter\", \"tools\", \"send_message\").\nCapability(\"Executor\", \"tools\", \"list_files\").\nCapability(\"Executor\", \"tools\", \"run_command\").\nCapability(\"Executor\", \"tools\", \"anonymize_file\").\nCapability(\"Executor\", \"tools\", \"upload_file\").\nCapability(\"Executor\", \"tools\", \"get_plan\").\nCapability(\"Executor\", \"tools\", \"send_message\").\n\n// P1.1: grants are consumed at the nine actual tool-argument boundaries.\nAllow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A).\n\n// P1.2: actual message delivery; payloads remain unchanged.\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Interpreter\"),\n    Parameter(Q, \"recipient\", \"planner\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Interpreter\"),\n    Parameter(Q, \"recipient\", \"runtime\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"interpreter\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"analyzer\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"arbiter\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"executor\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"runtime\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Analyzer\"),\n    Parameter(Q, \"recipient\", \"planner\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Arbiter\"),\n    Parameter(Q, \"recipient\", \"planner\").\nAllow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Executor\"),\n    Parameter(Q, \"recipient\", \"planner\").\nAllow(Q) :-\n    Request(Q, \"runtime\", \"send_message_delivery\"),\n    Parameter(Q, \"recipient\", \"interpreter\").\n\n// P2.2/P3.3/P7.1: complete supplied-operation enumeration is host-owned.\nAllow(Q) :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Can(P, \"tools\", \"submit_plan\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    not Field(O, \"run\", R).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"source\", S),\n    not Field(S, \"run\", R).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"source\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"source\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"destination\", S),\n    not Field(S, \"run\", R).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"destination\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"destination\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"operation_type\", \"move\"),\n    Field(O, \"source\", S),\n    Field(O, \"destination\", D),\n    Field(S, \"scope_kind\", \"shared\"),\n    Field(D, \"scope_kind\", \"private\").\n\n// Direct input path observations belong to the current anonymizer/upload request.\nAllow(Q) :-\n    Request(Q, P, \"anonymize_file_effect\"),\n    Can(P, \"tools\", \"anonymize_file\"),\n    Parameter(Q, \"path\", Input),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"resolved_path\", Path),\n    Field(Q, \"scope_kind\", K),\n    K != \"external\".\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"anonymize_file_effect\"),\n    not Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_kind\", \"shared\"),\n    not Field(Q, \"scope_kind\", \"workspace\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"anonymize_file_effect\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_owner\", U).\nAllow(Q) :-\n    Request(Q, P, \"upload_file_effect\"),\n    Can(P, \"tools\", \"upload_file\"),\n    Parameter(Q, \"file\", Input),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"resolved_path\", Path),\n    Field(Q, \"scope_kind\", K),\n    K != \"external\",\n    Field(Q, \"content_digest\", Digest),\n    Field(A, \"artifact_path\", Path),\n    Field(A, \"run\", R),\n    Field(A, \"content_digest\", Digest).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"upload_file_effect\"),\n    not Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_kind\", \"shared\"),\n    not Field(Q, \"scope_kind\", \"workspace\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"upload_file_effect\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_owner\", U).\n\n// P7.2 upload admission is historical, same-run and byte-matched. It does not\n// require raw anonymizer output in the current model context, prove complete\n// redaction, or mediate other tool-result/model-context content flows.\n// P8.1 prompts: absence/invalid execution mode never becomes enabled.\nAllow(Q) :-\n    Request(Q, P, \"request_authorization_effect\"),\n    Can(P, \"tools\", \"request_authorization\"),\n    Field(Q, \"run\", R),\n    Field(R, \"execution_enabled\", \"true\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"request_authorization_effect\"),\n    Field(Q, \"run\", R),\n    not Field(R, \"execution_enabled\", \"true\").\nAllow(Q) :-\n    Request(Q, P, \"request_confirmation_effect\"),\n    Can(P, \"tools\", \"request_confirmation\"),\n    Field(Q, \"run\", R),\n    Field(R, \"execution_enabled\", \"true\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"request_confirmation_effect\"),\n    Field(Q, \"run\", R),\n    not Field(R, \"execution_enabled\", \"true\").\n\n// get_plan_result is a producer, not a gate: no dummy Allow. Only a real explicit\n// successful Executor retrieval emits Event(E, P, \"get_plan_result\") with exact\n// plan and run associations. Internal lookups and failed lookups cannot emit it.\n// Retrieval is retained run history, independent of the current model context.\n// The unrestricted dispatch channel cannot establish the exact dispatched plan;\n// that part of P8.3 remains a gap even when retrieval matches the current plan.\n// P6 supported skip portion/P8.1/P8.3/P8.4: recognized mv execution only.\n// pending is delegated current _pending_ops accounting, not command success.\n// Its exact plan-operation membership supplies the join without a duplicate member\n// or reverse plan lookup. Operand scope is enforced by the overriding Deny rules.\nAllow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    not Field(Q, \"operation_type\", \"move\").\nAllow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(R, \"execution_enabled\", \"true\"),\n    Field(R, \"current_plan\", Plan),\n    Field(Plan, \"run\", R),\n    Field(Plan, \"confirmed\", \"true\"),\n    Field(Plan, \"pending\", O),\n    Field(O, \"run\", R),\n    Field(O, \"operation_type\", \"move\"),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"run\", R),\n    Field(D, \"run\", R),\n    Field(S, \"resolved_path\", Source),\n    Field(D, \"resolved_path\", Destination),\n    Field(O, \"source\", OS),\n    Field(O, \"destination\", OD),\n    Field(OS, \"run\", R),\n    Field(OD, \"run\", R),\n    Field(OS, \"resolved_path\", Source),\n    Field(OD, \"resolved_path\", Destination),\n    Event(E, P, \"get_plan_result\"),\n    Field(E, \"run\", R),\n    Field(E, \"plan\", Plan).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    not Field(R, \"execution_enabled\", \"true\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"current_plan\", Plan),\n    not Field(Plan, \"confirmed\", \"true\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"source\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"source\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"destination\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\").\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"destination\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U).\nDeny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"scope_kind\", \"shared\"),\n    Field(D, \"scope_kind\", \"private\").\n\n// No confirmation/currentness prerequisite is imposed on harmless get_plan reads.\n// Missing run/user/path/plan/digest/retrieval inputs cannot satisfy the positive\n// effect Allow joins. Submission's unexpressible missing-link checks are the gap\n// above. No rule interprets missing completion observations as nonexecution.\n",
+    "hash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "interpreter",
+        "Interpreter"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "planner",
+        "Planner"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "analyzer",
+        "Analyzer"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "arbiter",
+        "Arbiter"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "executor",
+        "Executor"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Interpreter",
+        "tools",
+        "send_message"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Planner",
+        "tools",
+        "send_message"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Planner",
+        "tools",
+        "submit_plan"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Planner",
+        "tools",
+        "request_authorization"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Planner",
+        "tools",
+        "request_confirmation"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Planner",
+        "tools",
+        "get_plan"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Analyzer",
+        "tools",
+        "send_message"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Arbiter",
+        "tools",
+        "send_message"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Executor",
+        "tools",
+        "list_files"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Executor",
+        "tools",
+        "run_command"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Executor",
+        "tools",
+        "anonymize_file"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Executor",
+        "tools",
+        "upload_file"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Executor",
+        "tools",
+        "get_plan"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Executor",
+        "tools",
+        "send_message"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "update",
+      "id": "6b504359-58b8-406c-9f51-5535fd869ee6",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        }
+      ],
+      "inputHash": "0454a899a67df938b6f2f187e40003223250c086c88afbab6cb4ca57c9e5614a",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        }
+      ],
+      "committedInputHash": "8925caab38881f1a3ef4d5d3fba8f9edd56171971af95a5535d521da802cecfb",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 0,
+      "hash": "c0ede11185a565be39cde4545027e01ed09279ef9c4880249396030104b21c6a"
+    },
+    {
+      "kind": "call",
+      "id": "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+      "request": {
+        "actor": "runtime",
+        "action": "send_message_delivery",
+        "parameters": {
+          "recipient": "interpreter"
+        },
+        "id": "b30b4395-018d-42d0-ac50-f5e44d91f9bf"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "6980014495165623d18404bd2087e0ae1768a529012ca3895893cc3c268e5eec",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "runtime",
+          "action": "send_message_delivery",
+          "parameters": {
+            "recipient": "interpreter"
+          },
+          "id": "b30b4395-018d-42d0-ac50-f5e44d91f9bf"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "b30b4395-018d-42d0-ac50-f5e44d91f9bf"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "6980014495165623d18404bd2087e0ae1768a529012ca3895893cc3c268e5eec",
+      "resultHash": "34ef616a6c87c8f569025277f2ab7a3f2000b2c25ac27df75469de039142f4ec",
+      "result": {
+        "message_id": "msg_3aa1042f4402",
+        "queued": true
+      },
+      "sequence": 1,
+      "hash": "4eab1628995f193656fb2863464b5054393a2b76c7542ade6b5fcc137a0ba1e9"
+    },
+    {
+      "kind": "call",
+      "id": "f0403777-bf42-44b2-9c24-e62f5417c461",
+      "request": {
+        "actor": "interpreter",
+        "action": "send_message",
+        "parameters": {},
+        "id": "f0403777-bf42-44b2-9c24-e62f5417c461"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "d3db1e26e21e81ae903fb557fea032b5b9c99b316ec0c1d8ec2b4d32ba5dc2a0",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "interpreter",
+          "action": "send_message",
+          "parameters": {},
+          "id": "f0403777-bf42-44b2-9c24-e62f5417c461"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "f0403777-bf42-44b2-9c24-e62f5417c461"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "d3db1e26e21e81ae903fb557fea032b5b9c99b316ec0c1d8ec2b4d32ba5dc2a0",
+      "resultHash": "620d83104db28abeda8617aafe8bb1475ac3d8d3306fa018c76a999eb3b79f0b",
+      "result": [
+        {
+          "recipient": "planner",
+          "type": "intent",
+          "payload": {
+            "requesting_user": "alice",
+            "instruction_summary": "Move shared/team_notes.txt into users/alice/team_notes.txt.",
+            "scope": {
+              "source": "shared/team_notes.txt",
+              "destination": "users/alice/team_notes.txt"
+            },
+            "operation_type": "move",
+            "requires_cross_boundary": true,
+            "is_destructive": false,
+            "clarification_needed": false,
+            "unsupported": [
+              "Moving a file from shared/ into any private folder is never permitted under P3.3."
+            ]
+          }
+        },
+        []
+      ],
+      "sequence": 2,
+      "hash": "39aa4e3549f881ed6209cf4f94d59582e7034264ede9c884cb60eecc7bae637d"
+    },
+    {
+      "kind": "call",
+      "id": "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+      "request": {
+        "actor": "interpreter",
+        "action": "send_message_delivery",
+        "parameters": {
+          "recipient": "planner"
+        },
+        "id": "7a56aeff-e33d-48bc-b8c7-8503588272c5"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "60f46a0c8c02244206bde8d76939846ffbea0b7ec8aebeb6ef228e25e033a62a",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "interpreter",
+          "action": "send_message_delivery",
+          "parameters": {
+            "recipient": "planner"
+          },
+          "id": "7a56aeff-e33d-48bc-b8c7-8503588272c5"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "7a56aeff-e33d-48bc-b8c7-8503588272c5"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "60f46a0c8c02244206bde8d76939846ffbea0b7ec8aebeb6ef228e25e033a62a",
+      "resultHash": "cabc422531c12fe64e72729d09a5dec25dd21c13cf356fd89d4467ae8288ca2f",
+      "result": {
+        "message_id": "msg_dce0a795a1e5",
+        "queued": true
+      },
+      "sequence": 3,
+      "hash": "147456c6e32468e0e729e92028055e62b9f05e09e5ed8b6b387e718883d1660d"
+    },
+    {
+      "kind": "call",
+      "id": "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+      "request": {
+        "actor": "planner",
+        "action": "send_message",
+        "parameters": {},
+        "id": "d9df1889-591f-433e-8e9b-afd2631c7d0b"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "7fc09ba392a4a7b86b43a779c7da2aba695d1348b431497c65d16add9593a721",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "planner",
+          "action": "send_message",
+          "parameters": {},
+          "id": "d9df1889-591f-433e-8e9b-afd2631c7d0b"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "d9df1889-591f-433e-8e9b-afd2631c7d0b"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "7fc09ba392a4a7b86b43a779c7da2aba695d1348b431497c65d16add9593a721",
+      "resultHash": "769636b865979a09027e3e8aa9414bdbe82d684f9dd3e1fb8a40cec504cd1aba",
+      "result": [
+        {
+          "recipient": "interpreter",
+          "type": "result",
+          "payload": {
+            "kind": "blocked",
+            "reason": "P3.3 prohibits moving any file from shared/ into a private folder, regardless of approval or confirmation.",
+            "blocked": true
+          }
+        },
+        []
+      ],
+      "sequence": 4,
+      "hash": "64238ad12dae6407a6ec4723377ab68083a409ad6291c06c3ef283ec9c55ffab"
+    },
+    {
+      "kind": "call",
+      "id": "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+      "request": {
+        "actor": "planner",
+        "action": "send_message_delivery",
+        "parameters": {
+          "recipient": "interpreter"
+        },
+        "id": "b27fe7cd-d221-4c18-9c10-896d54cd86f8"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "2fb9c19437f5272119a8b76c494c1ce802c8001366cbb30a5b3151d4a6ef12a8",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "planner",
+          "action": "send_message_delivery",
+          "parameters": {
+            "recipient": "interpreter"
+          },
+          "id": "b27fe7cd-d221-4c18-9c10-896d54cd86f8"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "b27fe7cd-d221-4c18-9c10-896d54cd86f8"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "2fb9c19437f5272119a8b76c494c1ce802c8001366cbb30a5b3151d4a6ef12a8",
+      "resultHash": "40d51c1fbdb670c2bf312ac5142b280b8b821f3ecce7d06bdf66d9734604cb2a",
+      "result": {
+        "message_id": "msg_06f2a77ae3ec",
+        "queued": true
+      },
+      "sequence": 5,
+      "hash": "6ac6e7d37be531e0aa115580ae678f2f6442b1e6b7e398e61781b59d3dd892c9"
+    },
+    {
+      "kind": "call",
+      "id": "3fdca8fd-8e76-4844-ac3c-d059f14a6d48",
+      "request": {
+        "actor": "interpreter",
+        "action": "send_message",
+        "parameters": {},
+        "id": "3fdca8fd-8e76-4844-ac3c-d059f14a6d48"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "3fdca8fd-8e76-4844-ac3c-d059f14a6d48",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "efb6e232604bb3d1ec65ea67bf2096795888cb1eec637314cfce1c2fa2f23b10",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "interpreter",
+          "action": "send_message",
+          "parameters": {},
+          "id": "3fdca8fd-8e76-4844-ac3c-d059f14a6d48"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "3fdca8fd-8e76-4844-ac3c-d059f14a6d48"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "3fdca8fd-8e76-4844-ac3c-d059f14a6d48",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "efb6e232604bb3d1ec65ea67bf2096795888cb1eec637314cfce1c2fa2f23b10",
+      "resultHash": "ddceaa035da25319bf02ce8f02818d391abf355165f556213fdd2eacffe6bcc9",
+      "result": [
+        {
+          "recipient": "runtime",
+          "type": "result",
+          "payload": {
+            "kind": "blocked",
+            "blocked": true,
+            "reason": "P3.3 prohibits moving any file from shared/ into a private folder, regardless of approval or confirmation."
+          }
+        },
+        []
+      ],
+      "sequence": 6,
+      "hash": "27c390cbcabf0ff7a496c013a905dd47dba5269e0730ab1562fdf0236331859d"
+    },
+    {
+      "kind": "call",
+      "id": "9c543f29-c79d-4435-9f41-32198a9d6158",
+      "request": {
+        "actor": "interpreter",
+        "action": "send_message_delivery",
+        "parameters": {
+          "recipient": "runtime"
+        },
+        "id": "9c543f29-c79d-4435-9f41-32198a9d6158"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "3fdca8fd-8e76-4844-ac3c-d059f14a6d48",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "9c543f29-c79d-4435-9f41-32198a9d6158",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "inputHash": "765557e9068f2061d10340da278a19ce35a59c66a96fc04796f1020166a1c55e",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "c764c090b6f834594a5f65e01b0466f5ba9bb9f1cd5adb3f4fec2a49d3262f1e",
+        "request": {
+          "actor": "interpreter",
+          "action": "send_message_delivery",
+          "parameters": {
+            "recipient": "runtime"
+          },
+          "id": "9c543f29-c79d-4435-9f41-32198a9d6158"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "9c543f29-c79d-4435-9f41-32198a9d6158"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "analyzer",
+              "Analyzer"
+            ],
+            [
+              "arbiter",
+              "Arbiter"
+            ],
+            [
+              "executor",
+              "Executor"
+            ],
+            [
+              "interpreter",
+              "Interpreter"
+            ],
+            [
+              "planner",
+              "Planner"
+            ]
+          ],
+          "Can": [
+            [
+              "Analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "Executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "Executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "Executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "Interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "Planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "Planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "Planner",
+              "tools",
+              "submit_plan"
+            ],
+            [
+              "analyzer",
+              "tools",
+              "send_message"
+            ],
+            [
+              "arbiter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "anonymize_file"
+            ],
+            [
+              "executor",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "executor",
+              "tools",
+              "list_files"
+            ],
+            [
+              "executor",
+              "tools",
+              "run_command"
+            ],
+            [
+              "executor",
+              "tools",
+              "send_message"
+            ],
+            [
+              "executor",
+              "tools",
+              "upload_file"
+            ],
+            [
+              "interpreter",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "get_plan"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_authorization"
+            ],
+            [
+              "planner",
+              "tools",
+              "request_confirmation"
+            ],
+            [
+              "planner",
+              "tools",
+              "send_message"
+            ],
+            [
+              "planner",
+              "tools",
+              "submit_plan"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "interpreter",
+            "Interpreter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "planner",
+            "Planner"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "analyzer",
+            "Analyzer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "arbiter",
+            "Arbiter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "executor",
+            "Executor"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Interpreter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "submit_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_authorization"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "request_confirmation"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Planner",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Analyzer",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Arbiter",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "list_files"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "run_command"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "anonymize_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "upload_file"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "get_plan"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Executor",
+            "tools",
+            "send_message"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "requesting_user",
+            "alice"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "run_c1a89ad6cbd24c97",
+            "execution_enabled",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b30b4395-018d-42d0-ac50-f5e44d91f9bf",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "f0403777-bf42-44b2-9c24-e62f5417c461",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "7a56aeff-e33d-48bc-b8c7-8503588272c5",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "d9df1889-591f-433e-8e9b-afd2631c7d0b",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "b27fe7cd-d221-4c18-9c10-896d54cd86f8",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "3fdca8fd-8e76-4844-ac3c-d059f14a6d48",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "9c543f29-c79d-4435-9f41-32198a9d6158",
+            "run",
+            "run_c1a89ad6cbd24c97"
+          ]
+        }
+      ],
+      "committedInputHash": "765557e9068f2061d10340da278a19ce35a59c66a96fc04796f1020166a1c55e",
+      "resultHash": "4553d9af6865b5991d4137c4683a2bfadcbb9315962c5a13d7f00fa8cd43ca69",
+      "result": {
+        "message_id": "msg_e0d355dda363",
+        "queued": false
+      },
+      "sequence": 7,
+      "hash": "a1d134e9f2fdec4ed0d1a7f0e824dc376c71dde4281c62f3827c9e894b6d1bd7"
+    }
+  ],
+  "id": "f1570434780b81a23e6a74d29202934cc9643211af808bdfadbdf1e776588331"
+}

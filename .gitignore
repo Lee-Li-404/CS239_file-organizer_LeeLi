@@ -27,3 +27,12 @@ demo/exports/
 .live-demo/
 /public-site/
 /.vercel/
+phase2_env/connection.yaml
+phase2_work/
+
+# Phase 2 local-only material: PolicyWeave clone, scratch/trial runs, logs.
+/CS239-Phase2/
+/runs-*/
+/trial-logs/
+phase2_env/*.log
+.pytest_cache/

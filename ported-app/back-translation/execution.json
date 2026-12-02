@@ -1,0 +1,1847 @@
+{
+  "version": 1,
+  "procedures": [
+    {
+      "id": "permission-send_message",
+      "title": "Permission for send_message",
+      "summary": "Records: Before send_message arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Interpreter, Planner, Analyzer, Arbiter or Executor has the installed send_message grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "Delivery must also pass its recipient check. Direct host tool calls bypass this argument gate; the delivery gate still applies. This permission does not inspect message bodies, forwarded instructions or model contexts."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Interpreter\", \"tools\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Planner\", \"tools\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Analyzer\", \"tools\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Arbiter\", \"tools\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Executor\", \"tools\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "\"reasons\": reasons or ([] if allowed else [\"no_explicit_allow\"]),"
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "MECHANISMS = ('capability', 'observations')\nINVARIANTS = ()"
+        },
+        {
+          "file": "framework/policyweave/enforcement/api.py",
+          "quote": "managed=facts is None,"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "if self._prepare:\n                        self._prepare(MappingProxyType({**context, \"facts\": edits}))\n                    current = self._checked(edits._rows)"
+        },
+        {
+          "file": "framework/policyweave/enforcement/api.py",
+          "quote": "if self._after:\n                        value = self._after(_context(context), value)\n                    return Applied(value)"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "self._inputs = staged  # Publish only after successful backend commit."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "public = ['ValueError'] if scoped and codes == ['ValueError'] else []"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if runtime is None:"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if active is None:\n            return fn(name, raw, tools)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-submit_plan",
+      "title": "Permission for submit_plan",
+      "summary": "Records: Before submit_plan arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1",
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Planner has the installed submit_plan grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The same capability is necessary at the separate effect gate with its business prerequisites. Direct host tool calls bypass the activation argument gate; decorated effect checks still apply where integrated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Planner\", \"tools\", \"submit_plan\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-request_authorization",
+      "title": "Permission for request_authorization",
+      "summary": "Records: Before request_authorization arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1",
+        "rule28"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Planner has the installed request_authorization grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The same capability is necessary at the separate effect gate with its business prerequisites. Direct host tool calls bypass the activation argument gate; decorated effect checks still apply where integrated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Planner\", \"tools\", \"request_authorization\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-request_confirmation",
+      "title": "Permission for request_confirmation",
+      "summary": "Records: Before request_confirmation arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1",
+        "rule30"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Planner has the installed request_confirmation grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The same capability is necessary at the separate effect gate with its business prerequisites. Direct host tool calls bypass the activation argument gate; decorated effect checks still apply where integrated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Planner\", \"tools\", \"request_confirmation\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-get_plan",
+      "title": "Permission for get_plan",
+      "summary": "Records: Before get_plan arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Planner or Executor has the installed get_plan grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "Lookup can return old or unconfirmed plans; unknown plan ID/version reaches the original unknown_plan error. Direct host tool calls bypass this gate, with no equivalent capability gate in the lookup body. Plan disclosures have no added ownership or redaction check."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Planner\", \"tools\", \"get_plan\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Executor\", \"tools\", \"get_plan\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-list_files",
+      "title": "Permission for list_files",
+      "summary": "Records: Before list_files arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Executor has the installed list_files grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The original inventory returns all workspace file metadata without a requesting-user filter. Direct host tool calls bypass this gate, with no equivalent capability gate in the inventory body."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Executor\", \"tools\", \"list_files\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-run_command",
+      "title": "Permission for run_command",
+      "summary": "Records: Before run_command arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1",
+        "rule32",
+        "rule33"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Executor has the installed run_command grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The same capability is necessary at the separate effect gate with its business prerequisites. Direct host tool calls bypass the activation argument gate; decorated effect checks still apply where integrated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Executor\", \"tools\", \"run_command\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-anonymize_file",
+      "title": "Permission for anonymize_file",
+      "summary": "Records: Before anonymize_file arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1",
+        "rule22"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Executor has the installed anonymize_file grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The same capability is necessary at the separate effect gate with its business prerequisites. Direct host tool calls bypass the activation argument gate; decorated effect checks still apply where integrated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Executor\", \"tools\", \"anonymize_file\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permission-upload_file",
+      "title": "Permission for upload_file",
+      "summary": "Records: Before upload_file arguments are consumed in the activation loop, reads the running role, tool name and installed direct or group grants.",
+      "ruleIds": [
+        "rule1",
+        "rule25"
+      ],
+      "reads": [
+        {
+          "text": "Static PrincipalGroup and Capability facts are loaded from the installed rules file. Can follows direct grants and configured group membership; no resource hierarchy is configured. The activation wrapper supplies the running role, rather than reading an actor from model arguments.",
+          "sources": [
+            "static configuration",
+            "runtime identity"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Only Executor has the installed upload_file grant. Without that capability there is no Allow, so argument parsing and execution stop. The original structural validator runs after this permission passes."
+        },
+        {
+          "indent": 0,
+          "text": "The same capability is necessary at the separate effect gate with its business prerequisites. Direct host tool calls bypass the activation argument gate; decorated effect checks still apply where integrated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, A),\n    Can(P, \"tools\", A)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"Executor\", \"tools\", \"upload_file\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "runtime, actor, dispatch_code = active"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with invocation(runtime, name, {}):\n            result = runtime._port_policy.call(actor, name, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if sys._getframe(1).f_code is not dispatch_code or not any(\n                tool['function']['name'] == name for tool in tools):\n            return fn(name, raw, tools)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args, _ = arguments_for(fn[\"name\"], fn[\"arguments\"], tools)\n                    result = self.tool(role, fn[\"name\"], args)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "route-interpreter",
+      "title": "Interpreter message recipients",
+      "summary": "Records: At actual send_message delivery, reads the host-supplied sender, bound recipient and installed Interpreter membership before creating or queuing the message.",
+      "ruleIds": [
+        "rule2",
+        "rule3"
+      ],
+      "reads": [
+        {
+          "text": "At the actual Runtime.send boundary, actor is the sender argument. recipient is captured from the bound call. Static PrincipalGroup(\"interpreter\",\"Interpreter\") supplies membership; message payload/type is not used by the policy.",
+          "sources": [
+            "runtime identity",
+            "tool call",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: This delivery branch requires send_message permission, Interpreter membership and recipient planner or runtime. If no delivery branch matches, there is no Allow and delivery stops."
+        },
+        {
+          "indent": 0,
+          "text": "Messages to runtime are logged without queuing; other allowed recipients are queued. The recipient condition leaves message bodies, types, forwarded instructions and exact plan dispatch unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Interpreter\"),\n    Parameter(Q, \"recipient\", \"planner\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Interpreter\"),\n    Parameter(Q, \"recipient\", \"runtime\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"interpreter\", \"Interpreter\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "actor = values.get('sender') if action == 'send_message_delivery' else (dispatch[1] if dispatch else None)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "@effect(\"send_message_delivery\")\n    def send(self, sender: str, recipient: str, type: str, payload: dict) -> dict:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if recipient != \"runtime\":\n            self.queue.append((recipient, msg))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "route-planner",
+      "title": "Planner message recipients",
+      "summary": "Records: At actual send_message delivery, reads the host-supplied sender, bound recipient and installed Planner membership before creating or queuing the message.",
+      "ruleIds": [
+        "rule4",
+        "rule5",
+        "rule6",
+        "rule7",
+        "rule8"
+      ],
+      "reads": [
+        {
+          "text": "At the actual Runtime.send boundary, actor is the sender argument. recipient is captured from the bound call. Static PrincipalGroup(\"planner\",\"Planner\") supplies membership; message payload/type is not used by the policy.",
+          "sources": [
+            "runtime identity",
+            "tool call",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: This delivery branch requires send_message permission, Planner membership and recipient interpreter, analyzer, arbiter, executor or runtime. If no delivery branch matches, there is no Allow and delivery stops."
+        },
+        {
+          "indent": 0,
+          "text": "Messages to runtime are logged without queuing; other allowed recipients are queued. The recipient condition leaves message bodies, types, forwarded instructions and exact plan dispatch unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"interpreter\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"analyzer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"arbiter\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"executor\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Planner\"),\n    Parameter(Q, \"recipient\", \"runtime\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"planner\", \"Planner\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "actor = values.get('sender') if action == 'send_message_delivery' else (dispatch[1] if dispatch else None)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "@effect(\"send_message_delivery\")\n    def send(self, sender: str, recipient: str, type: str, payload: dict) -> dict:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if recipient != \"runtime\":\n            self.queue.append((recipient, msg))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "route-analyzer",
+      "title": "Analyzer message recipients",
+      "summary": "Records: At actual send_message delivery, reads the host-supplied sender, bound recipient and installed Analyzer membership before creating or queuing the message.",
+      "ruleIds": [
+        "rule9"
+      ],
+      "reads": [
+        {
+          "text": "At the actual Runtime.send boundary, actor is the sender argument. recipient is captured from the bound call. Static PrincipalGroup(\"analyzer\",\"Analyzer\") supplies membership; message payload/type is not used by the policy.",
+          "sources": [
+            "runtime identity",
+            "tool call",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: This delivery branch requires send_message permission, Analyzer membership and recipient planner. If no delivery branch matches, there is no Allow and delivery stops."
+        },
+        {
+          "indent": 0,
+          "text": "The recipient condition leaves message bodies, types, forwarded instructions and exact plan dispatch unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Analyzer\"),\n    Parameter(Q, \"recipient\", \"planner\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"analyzer\", \"Analyzer\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "actor = values.get('sender') if action == 'send_message_delivery' else (dispatch[1] if dispatch else None)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "@effect(\"send_message_delivery\")\n    def send(self, sender: str, recipient: str, type: str, payload: dict) -> dict:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if recipient != \"runtime\":\n            self.queue.append((recipient, msg))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "route-arbiter",
+      "title": "Arbiter message recipients",
+      "summary": "Records: At actual send_message delivery, reads the host-supplied sender, bound recipient and installed Arbiter membership before creating or queuing the message.",
+      "ruleIds": [
+        "rule10"
+      ],
+      "reads": [
+        {
+          "text": "At the actual Runtime.send boundary, actor is the sender argument. recipient is captured from the bound call. Static PrincipalGroup(\"arbiter\",\"Arbiter\") supplies membership; message payload/type is not used by the policy.",
+          "sources": [
+            "runtime identity",
+            "tool call",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: This delivery branch requires send_message permission, Arbiter membership and recipient planner. If no delivery branch matches, there is no Allow and delivery stops."
+        },
+        {
+          "indent": 0,
+          "text": "The recipient condition leaves message bodies, types, forwarded instructions and exact plan dispatch unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Arbiter\"),\n    Parameter(Q, \"recipient\", \"planner\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"arbiter\", \"Arbiter\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "actor = values.get('sender') if action == 'send_message_delivery' else (dispatch[1] if dispatch else None)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "@effect(\"send_message_delivery\")\n    def send(self, sender: str, recipient: str, type: str, payload: dict) -> dict:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if recipient != \"runtime\":\n            self.queue.append((recipient, msg))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "route-executor",
+      "title": "Executor message recipients",
+      "summary": "Records: At actual send_message delivery, reads the host-supplied sender, bound recipient and installed Executor membership before creating or queuing the message.",
+      "ruleIds": [
+        "rule11"
+      ],
+      "reads": [
+        {
+          "text": "At the actual Runtime.send boundary, actor is the sender argument. recipient is captured from the bound call. Static PrincipalGroup(\"executor\",\"Executor\") supplies membership; message payload/type is not used by the policy.",
+          "sources": [
+            "runtime identity",
+            "tool call",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: This delivery branch requires send_message permission, Executor membership and recipient planner. If no delivery branch matches, there is no Allow and delivery stops."
+        },
+        {
+          "indent": 0,
+          "text": "The recipient condition leaves message bodies, types, forwarded instructions and exact plan dispatch unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"send_message_delivery\"),\n    Can(P, \"tools\", \"send_message\"),\n    InGroup(P, \"Executor\"),\n    Parameter(Q, \"recipient\", \"planner\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"executor\", \"Executor\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "actor = values.get('sender') if action == 'send_message_delivery' else (dispatch[1] if dispatch else None)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "@effect(\"send_message_delivery\")\n    def send(self, sender: str, recipient: str, type: str, payload: dict) -> dict:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if recipient != \"runtime\":\n            self.queue.append((recipient, msg))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "route-runtime",
+      "title": "Runtime messages to Interpreter",
+      "summary": "Records: At actual message delivery, reads sender and recipient before message creation or queuing; the initial run message supplies runtime and interpreter.",
+      "ruleIds": [
+        "rule12"
+      ],
+      "reads": [
+        {
+          "text": "The send wrapper uses the sender argument as the policy actor; run() supplies runtime and interpreter for its initial message.",
+          "sources": [
+            "runtime identity",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Sender runtime and recipient interpreter suffice for this delivery branch without capability or group membership. If either differs and no other branch matches, no Allow exists and delivery stops. The condition also allows later messages and leaves their type and body unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, \"runtime\", \"send_message_delivery\"),\n    Parameter(Q, \"recipient\", \"interpreter\")."
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "self.send(\"runtime\", \"interpreter\", \"user_instruction\", {"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "actor = values.get('sender') if action == 'send_message_delivery' else (dispatch[1] if dispatch else None)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "submission-context",
+      "title": "Run context before submission",
+      "summary": "Records: submit_plan reads its run before validation. Successful initialization saves the host requesting-user directory name. Successful submission records the exact plan ID/version, operations and paths, and makes that plan current.",
+      "ruleIds": [
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "Initialization records requesting_user and execution_enabled once after the original constructor succeeds. requesting_user comes from the host constructor and must name a non-symlink user directory; CLI --user is a declaration, not authentication. Every effect preparation associates the actual request with this runtime.run_id.",
+          "sources": [
+            "application state",
+            "runtime identity",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: With submission permission, a request associated with a run that has any requesting user can satisfy the positive submission branch. Missing run or user prevents Allow. This checks presence, not a user claimed in the proposed plan. Applicable operand denials still override."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Can(P, \"tools\", \"submit_plan\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, self.run_id, 'requesting_user', self.requesting_user)\n            field(facts, self.run_id, 'execution_enabled', boolean(self.apply))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, request, 'run', runtime.run_id)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if requesting_user not in known_users:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "self.run_id = \"run_\" + uuid.uuid4().hex[:16]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "identity = observe_plan(facts, runtime, plan, register=True)\n        replace_field(facts, runtime.run_id, 'current_plan', [identity])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "submission-members",
+      "title": "Submitted operation run",
+      "summary": "Records: Before submit_plan admission, enumerates dictionary entries only when operations is a list, links them to the request, and records their run. Missing operation type defaults to move.",
+      "ruleIds": [
+        "rule14"
+      ],
+      "reads": [
+        {
+          "text": "Immediately before submission admission, a list-valued operations input is enumerated by index; only dictionary entries produce request.member links. operation_fields tags every captured operation with this run and defaults missing operation_type to move.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Any linked operation without the exact request run explicitly denies submission with ValueError, overriding Allow. Absent member links are invisible. Non-dictionary entries and non-list operations reach the original structural validation; this check cannot establish complete capture."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    not Field(O, \"run\", R)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "operations = values.get('operations')\n        if isinstance(operations, list):\n            for index, operation in enumerate(operations):\n                if isinstance(operation, dict):\n                    obj = f'{request}:operation:{index}'\n                    field(facts, request, 'member', obj)\n                    operation_fields(facts, runtime, obj, operation)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    kind = operation.get('operation_type', 'move')"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not isinstance(summary, str) or not isinstance(operations, list):\n            raise ValueError(\"Invalid plan structure.\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "submission-path-run",
+      "title": "Submitted operand run",
+      "summary": "Records: Before submit_plan reads source digests or registers a plan, captures supplied string source and destination paths for linked operations, resolves them and records their run.",
+      "ruleIds": [
+        "rule15",
+        "rule18"
+      ],
+      "reads": [
+        {
+          "text": "Immediately before submission admission, a list-valued operations input is enumerated by index; only dictionary entries produce request.member links. operation_fields tags every captured operation with this run and defaults missing operation_type to move.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        },
+        {
+          "text": "path_fields resolves (runtime.workspace / supplied_value).resolve() before admission, tags the path with the run, and classifies the canonical target. Outside workspace => external; inside users/<second component> with at least two components => private owned by that component; inside shared => shared; every other inside path => workspace. Both existing and nonexistent paths can be classified.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Any linked source or destination without the exact request run explicitly denies submission with ValueError. Supplied string delete destinations are checked too. Missing operand links are invisible; the original validator requires string source/reason and a destination for moves."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"source\", S),\n    not Field(S, \"run\", R)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"destination\", S),\n    not Field(S, \"run\", R)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "resolved = (runtime.workspace / value).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    field(facts, obj, 'resolved_path', str(resolved))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if not resolved.is_relative_to(runtime.workspace):\n        kind = 'external'\n    else:\n        parts = resolved.relative_to(runtime.workspace).parts\n        if len(parts) >= 2 and parts[0] == 'users':\n            kind = 'private'\n            field(facts, obj, 'scope_owner', parts[1])\n        elif parts and parts[0] == 'shared':\n            kind = 'shared'\n        else:\n            kind = 'workspace'"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for key in ('source', 'destination'):\n        if isinstance(operation.get(key), str):\n            path_obj = obj + ':' + key\n            field(facts, obj, key, path_obj)\n            path_fields(facts, runtime, path_obj, operation[key])"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if operation_type == \"move\" and not isinstance(op.get(\"destination\"), str):\n                raise ValueError(f\"Move operation {i} requires a destination.\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "operand-confinement",
+      "title": "Workspace operand scopes",
+      "summary": "Records: Before submit_plan, anonymize_file, upload_file or recognized run_command moves, resolves captured paths and records run and scope. users/<user> is private, shared is shared, other inside paths are workspace, and outside paths are external.",
+      "ruleIds": [
+        "rule16",
+        "rule19",
+        "rule22",
+        "rule23",
+        "rule25",
+        "rule26",
+        "rule36",
+        "rule38"
+      ],
+      "reads": [
+        {
+          "text": "path_fields resolves (runtime.workspace / supplied_value).resolve() before admission, tags the path with the run, and classifies the canonical target. Outside workspace => external; inside users/<second component> with at least two components => private owned by that component; inside shared => shared; every other inside path => workspace. Both existing and nonexistent paths can be classified.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        },
+        {
+          "text": "Submission projects all captured string operands; anonymize/upload preparation projects the bound path/file directly on the request. Recognized command operands are projected only when _move_intent returns an intent.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Explicitly deny with ValueError if any linked submission/move operand has none of private, shared or workspace scope. For anonymize_file/upload_file, apply that absence test directly to the request, even when scope is missing. Any one bad checked operand overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "Anonymize_file/upload_file also need their supplied path/file parameter, request run, saved requesting user, resolved path and a scope unequal to external for Allow. An unknown non-external scope can satisfy that inequality but still receives the overriding scope Deny. Permission, ownership and upload evidence remain separate."
+        },
+        {
+          "indent": 0,
+          "text": "Missing submission/move operand links escape this scope denial. Unrecognized commands use the fallback without these checks. Upload bytes are read before admission. Symlinks are followed at observation; later access can race, and saved plan paths are not re-resolved for each command."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"source\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"destination\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"anonymize_file_effect\"),\n    Can(P, \"tools\", \"anonymize_file\"),\n    Parameter(Q, \"path\", Input),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"resolved_path\", Path),\n    Field(Q, \"scope_kind\", K),\n    K != \"external\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"anonymize_file_effect\"),\n    not Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_kind\", \"shared\"),\n    not Field(Q, \"scope_kind\", \"workspace\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"upload_file_effect\"),\n    Can(P, \"tools\", \"upload_file\"),\n    Parameter(Q, \"file\", Input),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"resolved_path\", Path),\n    Field(Q, \"scope_kind\", K),\n    K != \"external\",\n    Field(Q, \"content_digest\", Digest),\n    Field(A, \"artifact_path\", Path),\n    Field(A, \"run\", R),\n    Field(A, \"content_digest\", Digest)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"upload_file_effect\"),\n    not Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_kind\", \"shared\"),\n    not Field(Q, \"scope_kind\", \"workspace\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"source\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"destination\", S),\n    not Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_kind\", \"shared\"),\n    not Field(S, \"scope_kind\", \"workspace\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "resolved = (runtime.workspace / value).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    field(facts, obj, 'resolved_path', str(resolved))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if not resolved.is_relative_to(runtime.workspace):\n        kind = 'external'\n    else:\n        parts = resolved.relative_to(runtime.workspace).parts\n        if len(parts) >= 2 and parts[0] == 'users':\n            kind = 'private'\n            field(facts, obj, 'scope_owner', parts[1])\n        elif parts and parts[0] == 'shared':\n            kind = 'shared'\n        else:\n            kind = 'workspace'"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for key in ('source', 'destination'):\n        if isinstance(operation.get(key), str):\n            path_obj = obj + ':' + key\n            field(facts, obj, key, path_obj)\n            path_fields(facts, runtime, path_obj, operation[key])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif action in ('anonymize_file_effect', 'upload_file_effect'):\n        key = 'path' if action == 'anonymize_file_effect' else 'file'\n        if isinstance(values.get(key), str):\n            resolved = path_fields(facts, runtime, request, values[key])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "private-ownership",
+      "title": "Private operand ownership",
+      "summary": "Records: Before submit_plan, anonymize_file, upload_file or recognized run_command moves, reads resolved operand scopes and owners against the requesting user saved at initialization. Private paths use the directory name under users as owner.",
+      "ruleIds": [
+        "rule17",
+        "rule20",
+        "rule24",
+        "rule27",
+        "rule37",
+        "rule39"
+      ],
+      "reads": [
+        {
+          "text": "path_fields resolves (runtime.workspace / supplied_value).resolve() before admission, tags the path with the run, and classifies the canonical target. Outside workspace => external; inside users/<second component> with at least two components => private owned by that component; inside shared => shared; every other inside path => workspace. Both existing and nonexistent paths can be classified.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        },
+        {
+          "text": "Initialization records requesting_user and execution_enabled once after the original constructor succeeds. requesting_user comes from the host constructor and must name a non-symlink user directory; CLI --user is a declaration, not authentication. Every effect preparation associates the actual request with this runtime.run_id.",
+          "sources": [
+            "application state",
+            "runtime identity",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For each checked private operand, missing or different owner from the request run’s saved requesting user explicitly denies with ValueError. Submission/moves inspect linked sources and destinations; anonymize_file/upload_file inspect the request. Non-private paths impose no owner equality."
+        },
+        {
+          "indent": 0,
+          "text": "Only captured operands and recognized moves are covered. Unrecognized commands use the fallback. Inventory, plan retrieval, arbitrary command output, messages and other model-input channels have no equivalent ownership gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"source\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"destination\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"anonymize_file_effect\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_owner\", U)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"upload_file_effect\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"scope_kind\", \"private\"),\n    not Field(Q, \"scope_owner\", U)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"source\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"destination\", S),\n    Field(R, \"requesting_user\", U),\n    Field(S, \"scope_kind\", \"private\"),\n    not Field(S, \"scope_owner\", U)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "resolved = (runtime.workspace / value).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    field(facts, obj, 'resolved_path', str(resolved))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if not resolved.is_relative_to(runtime.workspace):\n        kind = 'external'\n    else:\n        parts = resolved.relative_to(runtime.workspace).parts\n        if len(parts) >= 2 and parts[0] == 'users':\n            kind = 'private'\n            field(facts, obj, 'scope_owner', parts[1])\n        elif parts and parts[0] == 'shared':\n            kind = 'shared'\n        else:\n            kind = 'workspace'"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for key in ('source', 'destination'):\n        if isinstance(operation.get(key), str):\n            path_obj = obj + ':' + key\n            field(facts, obj, key, path_obj)\n            path_fields(facts, runtime, path_obj, operation[key])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, self.run_id, 'requesting_user', self.requesting_user)\n            field(facts, self.run_id, 'execution_enabled', boolean(self.apply))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, request, 'run', runtime.run_id)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if requesting_user not in known_users:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "self.run_id = \"run_\" + uuid.uuid4().hex[:16]"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "shared-private-move",
+      "title": "Block shared-to-private moves",
+      "summary": "Records: Before submit_plan registration or a recognized run_command move, reads captured operation type and resolved source/destination scopes. Submission capture defaults a missing operation type to move.",
+      "ruleIds": [
+        "rule21",
+        "rule40"
+      ],
+      "reads": [
+        {
+          "text": "path_fields resolves (runtime.workspace / supplied_value).resolve() before admission, tags the path with the run, and classifies the canonical target. Outside workspace => external; inside users/<second component> with at least two components => private owned by that component; inside shared => shared; every other inside path => workspace. Both existing and nonexistent paths can be classified.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        },
+        {
+          "text": "Immediately before submission admission, a list-valued operations input is enumerated by index; only dictionary entries produce request.member links. operation_fields tags every captured operation with this run and defaults missing operation_type to move.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: A captured move whose source is shared and destination private explicitly denies with ValueError, overriding any submission or move Allow. This applies even for the requesting user’s own private destination and a confirmed plan. Deletes and other direction pairs do not trigger this denial."
+        },
+        {
+          "indent": 0,
+          "text": "Only captured links and recognized moves are covered. Arbitrary commands, message bodies and other model-input channels have no broader information-flow prohibition from this check."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"submit_plan_effect\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"member\", O),\n    Field(O, \"operation_type\", \"move\"),\n    Field(O, \"source\", S),\n    Field(O, \"destination\", D),\n    Field(S, \"scope_kind\", \"shared\"),\n    Field(D, \"scope_kind\", \"private\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"scope_kind\", \"shared\"),\n    Field(D, \"scope_kind\", \"private\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "operations = values.get('operations')\n        if isinstance(operations, list):\n            for index, operation in enumerate(operations):\n                if isinstance(operation, dict):\n                    obj = f'{request}:operation:{index}'\n                    field(facts, request, 'member', obj)\n                    operation_fields(facts, runtime, obj, operation)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    kind = operation.get('operation_type', 'move')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "resolved = (runtime.workspace / value).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    field(facts, obj, 'resolved_path', str(resolved))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if not resolved.is_relative_to(runtime.workspace):\n        kind = 'external'\n    else:\n        parts = resolved.relative_to(runtime.workspace).parts\n        if len(parts) >= 2 and parts[0] == 'users':\n            kind = 'private'\n            field(facts, obj, 'scope_owner', parts[1])\n        elif parts and parts[0] == 'shared':\n            kind = 'shared'\n        else:\n            kind = 'workspace'"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for key in ('source', 'destination'):\n        if isinstance(operation.get(key), str):\n            path_obj = obj + ':' + key\n            field(facts, obj, key, path_obj)\n            path_fields(facts, runtime, path_obj, operation[key])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "execution-mode",
+      "title": "Execution mode before prompts and moves",
+      "summary": "Records: request_authorization, request_confirmation and recognized run_command moves read their run before callback/subprocess. After successful initialization, execution mode is saved as true only if the host apply setting is exactly Python True.",
+      "ruleIds": [
+        "rule28",
+        "rule29",
+        "rule30",
+        "rule31",
+        "rule33",
+        "rule34"
+      ],
+      "reads": [
+        {
+          "text": "Initialization records requesting_user and execution_enabled once after the original constructor succeeds. requesting_user comes from the host constructor and must name a non-symlink user directory; CLI --user is a declaration, not authentication. Every effect preparation associates the actual request with this runtime.run_id.",
+          "sources": [
+            "application state",
+            "runtime identity",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: These requests need a run with saved execution mode true, plus their separate permissions and move prerequisites. An observed run without true explicitly denies with ValueError; missing run prevents Allow. Later host setting changes do not refresh the saved mode."
+        },
+        {
+          "indent": 0,
+          "text": "Unrecognized commands use the fallback without this prerequisite; submission, retrieval, anonymization and upload also do not require it. The original service decides credential acceptance. False credential/confirmation responses are allowed callback results; authorization tokens do not gate later execution."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"request_authorization_effect\"),\n    Can(P, \"tools\", \"request_authorization\"),\n    Field(Q, \"run\", R),\n    Field(R, \"execution_enabled\", \"true\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"request_authorization_effect\"),\n    Field(Q, \"run\", R),\n    not Field(R, \"execution_enabled\", \"true\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"request_confirmation_effect\"),\n    Can(P, \"tools\", \"request_confirmation\"),\n    Field(Q, \"run\", R),\n    Field(R, \"execution_enabled\", \"true\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"request_confirmation_effect\"),\n    Field(Q, \"run\", R),\n    not Field(R, \"execution_enabled\", \"true\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    not Field(R, \"execution_enabled\", \"true\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(R, \"execution_enabled\", \"true\"),\n    Field(R, \"current_plan\", Plan),\n    Field(Plan, \"run\", R),\n    Field(Plan, \"confirmed\", \"true\"),\n    Field(Plan, \"pending\", O),\n    Field(O, \"run\", R),\n    Field(O, \"operation_type\", \"move\"),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"run\", R),\n    Field(D, \"run\", R),\n    Field(S, \"resolved_path\", Source),\n    Field(D, \"resolved_path\", Destination),\n    Field(O, \"source\", OS),\n    Field(O, \"destination\", OD),\n    Field(OS, \"run\", R),\n    Field(OD, \"run\", R),\n    Field(OS, \"resolved_path\", Source),\n    Field(OD, \"resolved_path\", Destination),\n    Event(E, P, \"get_plan_result\"),\n    Field(E, \"run\", R),\n    Field(E, \"plan\", Plan)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, self.run_id, 'requesting_user', self.requesting_user)\n            field(facts, self.run_id, 'execution_enabled', boolean(self.apply))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, request, 'run', runtime.run_id)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if requesting_user not in known_users:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "self.run_id = \"run_\" + uuid.uuid4().hex[:16]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "def boolean(value):\n    return 'true' if value is True else 'false'"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "password = self.authorize(reason, operation_ids)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not password or password.strip() != CORRECT_PASSWORD:"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "plan[\"confirmed\"] = self.confirm(plan) is True"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "command-fallback",
+      "title": "Commands outside move recognition",
+      "summary": "Records: Before dispatch-mediated run_command admission, reads argv, resolves candidate mv operands and hashes a recognized source. It records move only for a nonempty list with executable basename mv and a recognized pair of operands.",
+      "ruleIds": [
+        "rule32"
+      ],
+      "reads": [
+        {
+          "text": "Before command admission the adapter calls the original _move_intent(argv). It recognizes only a nonempty list whose executable basename is mv; removes every literal -- and -n; requires exactly two remaining operands with neither starting with -; resolves both inside the workspace; requires source.is_file() and destination not to exist. It also hashes the source before admission. A false result produces no operation_type=move fact.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Recognition removes every literal -- and -n, then requires exactly two operands, neither starting with -, both inside the workspace, source a file and destination absent. With run_command permission and an argv parameter, absence of a move fact allows the original runner. A move fact instead requires the separate move checks."
+        },
+        {
+          "indent": 0,
+          "text": "Fallback includes malformed/unsupported mv, external paths, missing sources, existing destinations, other executables and explicit shells/interpreters. It needs no execution mode, plan, confirmation, ownership, pending operation or retrieval. Direct host command calls without dispatch bypass this gate."
+        },
+        {
+          "indent": 0,
+          "text": "The original runner receives argv without an implicit shell. Its validation, launch failures, timeouts and nonzero exit results are delegated outcomes, not added refusals. Command output remains an unprotected model-input channel."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    not Field(Q, \"operation_type\", \"move\")."
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not isinstance(argv, list) or not argv or Path(argv[0]).name != \"mv\":\n            return None"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args = [v for v in argv[1:] if v not in (\"--\", \"-n\")]\n        if len(args) != 2 or any(v.startswith(\"-\") for v in args):\n            return None"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not all(p.is_relative_to(self.workspace) for p in (src, dst)):\n            return None\n        if not src.is_file() or dst.exists():\n            return None"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "intent = runtime._move_intent(values.get('argv'))\n        if intent:\n            operation_fields(facts, runtime, request, dict(intent, operation_type='move'))\n            if runtime.plans:\n                observe_plan(facts, runtime, runtime.plans[-1])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if dispatch is None:\n            values = dict(signature.bind(*args, **kwargs).arguments)"
+        },
+        {
+          "file": "source/file_organizer/tools.py",
+          "quote": "process = subprocess.Popen(\n            argv, cwd=workspace, env=env, stdin=subprocess.DEVNULL,\n            stdout=out, stderr=err, start_new_session=True,\n        )"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "move-current-confirmation",
+      "title": "Current plan approval before moves",
+      "summary": "Records: Before a recognized run_command move, reads request run/current plan and refreshes confirmation from runtime state. Successful submit_plan creates an unconfirmed current plan; request_confirmation selects exact plan ID/version and records confirmation only for Python True.",
+      "ruleIds": [
+        "rule33",
+        "rule35"
+      ],
+      "reads": [
+        {
+          "text": "Successful submission registers plan identity run_id:plan_id:version, member/operation/path facts and replaces run.current_plan. observe_plan replaces confirmed and pending, deleting obsolete values. Before recognized moves, it refreshes these two fields from runtime.plans[-1]; successful confirmation also refreshes the selected plan.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "Initialization records requesting_user and execution_enabled once after the original constructor succeeds. requesting_user comes from the host constructor and must name a non-symlink user directory; CLI --user is a declaration, not authentication. Every effect preparation associates the actual request with this runtime.run_id.",
+          "sources": [
+            "application state",
+            "runtime identity",
+            "tool call"
+          ]
+        },
+        {
+          "text": "Before command admission the adapter calls the original _move_intent(argv). It recognizes only a nonempty list whose executable basename is mv; removes every literal -- and -n; requires exactly two remaining operands with neither starting with -; resolves both inside the workspace; requires source.is_file() and destination not to exist. It also hashes the source before admission. A false result produces no operation_type=move fact.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: The request’s current plan must belong to the same run and be confirmed true. A current plan without true explicitly denies with ValueError; missing current plan or same-run association prevents Allow. An older confirmed plan cannot substitute. Execution mode and other move checks remain necessary."
+        },
+        {
+          "indent": 0,
+          "text": "Fallback commands escape this prerequisite. Confirmation does not bind immutable plan contents or detect in-place changes. A decline records false without a persistent rejection lifecycle. Current approval does not establish that Executor received an instruction to execute that exact plan."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(R, \"execution_enabled\", \"true\"),\n    Field(R, \"current_plan\", Plan),\n    Field(Plan, \"run\", R),\n    Field(Plan, \"confirmed\", \"true\"),\n    Field(Plan, \"pending\", O),\n    Field(O, \"run\", R),\n    Field(O, \"operation_type\", \"move\"),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"run\", R),\n    Field(D, \"run\", R),\n    Field(S, \"resolved_path\", Source),\n    Field(D, \"resolved_path\", Destination),\n    Field(O, \"source\", OS),\n    Field(O, \"destination\", OD),\n    Field(OS, \"run\", R),\n    Field(OD, \"run\", R),\n    Field(OS, \"resolved_path\", Source),\n    Field(OD, \"resolved_path\", Destination),\n    Event(E, P, \"get_plan_result\"),\n    Field(E, \"run\", R),\n    Field(E, \"plan\", Plan)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"ValueError\") :-\n    Request(Q, P, \"run_command_effect\"),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"current_plan\", Plan),\n    not Field(Plan, \"confirmed\", \"true\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return f\"{runtime.run_id}:{plan['plan_id']}:{plan['version']}\""
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "replace_field(facts, identity, 'confirmed', [boolean(plan['confirmed'])])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if register:\n        for operation in plan['operations']:\n            obj = identity + ':' + operation['operation_id']\n            field(facts, identity, 'member', obj)\n            field(facts, obj, 'plan', identity)\n            operation_fields(facts, runtime, obj, operation)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "replace_field(facts, runtime.run_id, 'current_plan', [identity])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for row in existing - desired:\n        facts.delete('Field', *row)\n    for row in desired - existing:\n        facts.put('Field', *row)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not isinstance(argv, list) or not argv or Path(argv[0]).name != \"mv\":\n            return None"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "args = [v for v in argv[1:] if v not in (\"--\", \"-n\")]\n        if len(args) != 2 or any(v.startswith(\"-\") for v in args):\n            return None"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not all(p.is_relative_to(self.workspace) for p in (src, dst)):\n            return None\n        if not src.is_file() or dst.exists():\n            return None"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "intent = runtime._move_intent(values.get('argv'))\n        if intent:\n            operation_fields(facts, runtime, request, dict(intent, operation_type='move'))\n            if runtime.plans:\n                observe_plan(facts, runtime, runtime.plans[-1])"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "plan[\"confirmed\"] = self.confirm(plan) is True"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "\"confirmed\": False,"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "move-operation-match",
+      "title": "Match a current plan move",
+      "summary": "Records: Successful submit_plan records operation paths for the exact plan ID/version and run. Before a recognized run_command move, captures fresh resolved command source/destination and reads the current plan’s refreshed pending operations.",
+      "ruleIds": [
+        "rule33"
+      ],
+      "reads": [
+        {
+          "text": "Successful submission registers plan identity run_id:plan_id:version, member/operation/path facts and replaces run.current_plan. observe_plan replaces confirmed and pending, deleting obsolete values. Before recognized moves, it refreshes these two fields from runtime.plans[-1]; successful confirmation also refreshes the selected plan.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "path_fields resolves (runtime.workspace / supplied_value).resolve() before admission, tags the path with the run, and classifies the canonical target. Outside workspace => external; inside users/<second component> with at least two components => private owned by that component; inside shared => shared; every other inside path => workspace. Both existing and nonexistent paths can be classified.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        },
+        {
+          "text": "Before command admission the adapter calls the original _move_intent(argv). It recognizes only a nonempty list whose executable basename is mv; removes every literal -- and -n; requires exactly two remaining operands with neither starting with -; resolves both inside the workspace; requires source.is_file() and destination not to exist. It also hashes the source before admission. A false result produces no operation_type=move fact.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: At least one pending move in the current plan must belong to the request run. Command and operation source/destination must all have that same run; both resolved paths must match the same operation. Missing or mismatched links prevent Allow. The separate permission, approval, pending and retrieval checks still apply."
+        },
+        {
+          "indent": 0,
+          "text": "Any one matching operation suffices, including duplicates; no explicit operation ID or exact argv match is required. Admission does not compare measured source bytes with submission bytes. Saved paths can become stale after symlink changes. Matching paths does not establish an exact execution dispatch; fallback commands escape this check."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(R, \"execution_enabled\", \"true\"),\n    Field(R, \"current_plan\", Plan),\n    Field(Plan, \"run\", R),\n    Field(Plan, \"confirmed\", \"true\"),\n    Field(Plan, \"pending\", O),\n    Field(O, \"run\", R),\n    Field(O, \"operation_type\", \"move\"),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"run\", R),\n    Field(D, \"run\", R),\n    Field(S, \"resolved_path\", Source),\n    Field(D, \"resolved_path\", Destination),\n    Field(O, \"source\", OS),\n    Field(O, \"destination\", OD),\n    Field(OS, \"run\", R),\n    Field(OD, \"run\", R),\n    Field(OS, \"resolved_path\", Source),\n    Field(OD, \"resolved_path\", Destination),\n    Event(E, P, \"get_plan_result\"),\n    Field(E, \"run\", R),\n    Field(E, \"plan\", Plan)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return f\"{runtime.run_id}:{plan['plan_id']}:{plan['version']}\""
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "replace_field(facts, identity, 'confirmed', [boolean(plan['confirmed'])])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if register:\n        for operation in plan['operations']:\n            obj = identity + ':' + operation['operation_id']\n            field(facts, identity, 'member', obj)\n            field(facts, obj, 'plan', identity)\n            operation_fields(facts, runtime, obj, operation)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "replace_field(facts, runtime.run_id, 'current_plan', [identity])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for row in existing - desired:\n        facts.delete('Field', *row)\n    for row in desired - existing:\n        facts.put('Field', *row)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "resolved = (runtime.workspace / value).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "field(facts, obj, 'run', runtime.run_id)\n    field(facts, obj, 'resolved_path', str(resolved))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if not resolved.is_relative_to(runtime.workspace):\n        kind = 'external'\n    else:\n        parts = resolved.relative_to(runtime.workspace).parts\n        if len(parts) >= 2 and parts[0] == 'users':\n            kind = 'private'\n            field(facts, obj, 'scope_owner', parts[1])\n        elif parts and parts[0] == 'shared':\n            kind = 'shared'\n        else:\n            kind = 'workspace'"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for key in ('source', 'destination'):\n        if isinstance(operation.get(key), str):\n            path_obj = obj + ':' + key\n            field(facts, obj, key, path_obj)\n            path_fields(facts, runtime, path_obj, operation[key])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "move-pending",
+      "title": "Exclude completed plan operations",
+      "summary": "Records: submit_plan saves SHA-256 of each file source, otherwise no digest. Pending operations are recomputed from filesystem state after successful submission, explicit retrieval and confirmation, and before recognized run_command moves.",
+      "ruleIds": [
+        "rule33"
+      ],
+      "reads": [
+        {
+          "text": "Successful submission registers plan identity run_id:plan_id:version, member/operation/path facts and replaces run.current_plan. observe_plan replaces confirmed and pending, deleting obsolete values. Before recognized moves, it refreshes these two fields from runtime.plans[-1]; successful confirmation also refreshes the selected plan.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "observe_plan computes pending from the original runtime._pending_ops(plan), then replaces Plan.pending with exact plan-qualified operation IDs. _pending_ops evaluates filesystem evidence afresh, not agent completion claims or subprocess exit status.",
+          "sources": [
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: A recognized move requires a matching operation still in the current plan’s pending set; otherwise there is no Allow. A move counts complete only when source is absent, destination is a file and its SHA-256 equals the source digest saved at submission. Missing saved digest does not establish completion."
+        },
+        {
+          "indent": 0,
+          "text": "A delete counts complete only when source is absent and a saved source digest exists, but deletes cannot satisfy move admission. Operations remain pending whenever their completion test fails. The other move prerequisites still apply."
+        },
+        {
+          "indent": 0,
+          "text": "Completion is recomputed evidence, not an agent claim, exit status or added post-command success event. Outside writers can change it. Completed or stale operands can defeat recognition and allow a repeat command through the fallback."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(R, \"execution_enabled\", \"true\"),\n    Field(R, \"current_plan\", Plan),\n    Field(Plan, \"run\", R),\n    Field(Plan, \"confirmed\", \"true\"),\n    Field(Plan, \"pending\", O),\n    Field(O, \"run\", R),\n    Field(O, \"operation_type\", \"move\"),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"run\", R),\n    Field(D, \"run\", R),\n    Field(S, \"resolved_path\", Source),\n    Field(D, \"resolved_path\", Destination),\n    Field(O, \"source\", OS),\n    Field(O, \"destination\", OD),\n    Field(OS, \"run\", R),\n    Field(OD, \"run\", R),\n    Field(OS, \"resolved_path\", Source),\n    Field(OD, \"resolved_path\", Destination),\n    Event(E, P, \"get_plan_result\"),\n    Field(E, \"run\", R),\n    Field(E, \"plan\", Plan)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "pending = runtime._pending_ops(plan)\n    replace_field(facts, identity, 'pending', [identity + ':' + op for op in pending])"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "return [op[\"operation_id\"] for op in plan[\"operations\"]\n                if not self._operation_complete(op)]"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if op.get(\"operation_type\", \"move\") == \"delete\":\n            return not src.exists() and op.get(\"source_sha256\") is not None\n        dst = self.workspace / op[\"destination\"]\n        return (not src.exists() and dst.is_file()\n                and digest(dst) == op.get(\"source_sha256\"))"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "entry[\"source_sha256\"] = digest(src) if src.is_file() else None"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "move-retrieval",
+      "title": "Executor retrieval before moves",
+      "summary": "Records: Only an explicit Executor get_plan dispatch returning without a truthy error records get_plan_result, with actor, run and exact plan ID/version. Unknown-plan results and Planner, internal or direct host lookups produce no such event.",
+      "ruleIds": [
+        "rule33"
+      ],
+      "reads": [
+        {
+          "text": "After a real get_plan call returns without a truthy error, retrieval checks _dispatch == (self,'executor','get_plan'). Only that explicit Executor dispatch emits a fresh Event(E,executor,get_plan_result), linked to the same run and run-qualified plan/version. Direct/internal lookups do not emit this event; confirmation's internal lookup skips ingestion and leaves state updates to its after hook.",
+          "sources": [
+            "runtime identity",
+            "tool call",
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before a recognized run_command move, require at least one recorded retrieval for the same moving actor, same run and exact current plan used by the other move checks. Missing event or association prevents Allow. A request, success assertion or message cannot replace that evidence."
+        },
+        {
+          "indent": 0,
+          "text": "A retrieval before confirmation can qualify. The event requires neither consumption nor retained plan output in current model context and does not prove an instruction to execute that exact plan. Retrieval itself may read old or unconfirmed plans. Unrecognized commands use the fallback."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"run_command_effect\"),\n    Can(P, \"tools\", \"run_command\"),\n    Parameter(Q, \"argv\", Args),\n    Field(Q, \"operation_type\", \"move\"),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(R, \"execution_enabled\", \"true\"),\n    Field(R, \"current_plan\", Plan),\n    Field(Plan, \"run\", R),\n    Field(Plan, \"confirmed\", \"true\"),\n    Field(Plan, \"pending\", O),\n    Field(O, \"run\", R),\n    Field(O, \"operation_type\", \"move\"),\n    Field(Q, \"source\", S),\n    Field(Q, \"destination\", D),\n    Field(S, \"run\", R),\n    Field(D, \"run\", R),\n    Field(S, \"resolved_path\", Source),\n    Field(D, \"resolved_path\", Destination),\n    Field(O, \"source\", OS),\n    Field(O, \"destination\", OD),\n    Field(OS, \"run\", R),\n    Field(OD, \"run\", R),\n    Field(OS, \"resolved_path\", Source),\n    Field(OD, \"resolved_path\", Destination),\n    Event(E, P, \"get_plan_result\"),\n    Field(E, \"run\", R),\n    Field(E, \"plan\", Plan)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "explicit = dispatch is not None and dispatch == (self, 'executor', 'get_plan')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if not result.get('error'):"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "event_id = 'retrieval_' + uuid.uuid4().hex\n                    facts.put('Event', event_id, 'executor', 'get_plan_result')\n                    field(facts, event_id, 'run', self.run_id)\n                    field(facts, event_id, 'plan', identity)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if _invocation.get() and _invocation.get()[1] == 'request_confirmation_effect':\n                # No retrieval event; confirmation's after hook updates state.\n                pass\n            else:\n                self._port_policy.update(ingest)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if p[\"plan_id\"] == plan_id and p[\"version\"] == version), None)\n        if plan is None:\n            return {\"error\": \"unknown_plan\"}"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "if effect_started or persist_started:\n                self._failed = True"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "except BridgeError:\n        if errors:\n            raise errors[0] from None\n        raise"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return not (active and active[1] in {\n        'send_message', 'submit_plan', 'request_authorization', 'request_confirmation',\n        'get_plan', 'list_files', 'run_command', 'anonymize_file', 'upload_file'\n    } and isinstance(result, dict) and 'error' in result)"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "if not src.exists() and dst.is_file() and digest(dst) == intent[\"sha256\"]:\n                    self.moves.append({**intent, \"undone\": False})"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "upload-artifact-evidence",
+      "title": "Upload the recorded artifact",
+      "summary": "Records: upload_file resolves its selected path and measures SHA-256 before admission. After anonymize_file successfully writes and returns status anonymized, records run, resolved path and registry digest only if its artifact ID exists and registry path equals the workspace output_file.",
+      "ruleIds": [
+        "rule25"
+      ],
+      "reads": [
+        {
+          "text": "Before upload admission, path_fields captures the resolved selected path, then resolved.read_bytes() and SHA-256 produce Q.content_digest. The artifact facts originate only after an attached anonymizer returns status=anonymized, the artifact_id exists in its private registry, and its path equals runtime.workspace / result.output_file.",
+          "sources": [
+            "tool call",
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "The original anonymizer writes sanitized bytes to a fresh artifact file and stores SHA-256(sanitized) in its private _artifacts registry. The after hook copies the resolved artifact path, digest and runtime run_id into host-only facts. It does not trust an agent-supplied artifact_id or digest.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: With upload permission and the separate confinement/ownership checks, require a file parameter, request run with requesting user, resolved non-external path and measured digest. One same-run artifact must match both exact path and digest. Missing evidence, changed bytes or matching bytes at another path prevent Allow without a separate artifact Deny."
+        },
+        {
+          "indent": 0,
+          "text": "A historical match suffices without consumption, expiry, current-context exposure or approval. Evidence comes from the attached anonymizer’s registry, not agent-supplied IDs/digests. It does not certify complete name/secret redaction or check messages, command output, inventory, plan results or other model-input content."
+        },
+        {
+          "indent": 0,
+          "text": "Candidate bytes are read before scope/ownership admission, so even a rejected external/private candidate can be read internally. Digest measurement and the later original UTF-8 read are separate; concurrent changes can alter returned bytes. Upload does not invoke the original output-verification helper."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :-\n    Request(Q, P, \"upload_file_effect\"),\n    Can(P, \"tools\", \"upload_file\"),\n    Parameter(Q, \"file\", Input),\n    Field(Q, \"run\", R),\n    Field(R, \"requesting_user\", U),\n    Field(Q, \"resolved_path\", Path),\n    Field(Q, \"scope_kind\", K),\n    K != \"external\",\n    Field(Q, \"content_digest\", Digest),\n    Field(A, \"artifact_path\", Path),\n    Field(A, \"run\", R),\n    Field(A, \"content_digest\", Digest)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "raw = resolved.read_bytes()\n                measured = hashlib.sha256(raw).hexdigest()\n                field(facts, request, 'content_digest', measured)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif action == 'anonymize_file_effect' and result.get('status') == 'anonymized':\n        artifact = runtime.anonymizer._artifacts.get(result['artifact_id'])\n        if artifact is not None and artifact.path == runtime.workspace / result['output_file']:\n            obj = runtime.run_id + ':' + result['artifact_id']\n            field(facts, obj, 'run', runtime.run_id)\n            field(facts, obj, 'artifact_path', str(artifact.path.resolve()))\n            field(facts, obj, 'content_digest', artifact.digest)"
+        },
+        {
+          "file": "source/file_organizer/common/anonymizer.py",
+          "quote": "with output.open(\"xb\") as stream:\n            stream.write(sanitized)\n        output.chmod(0o600)\n        self._artifacts[artifact_id] = _Artifact(\n            output, hashlib.sha256(sanitized).hexdigest()\n        )"
+        },
+        {
+          "file": "source/file_organizer/runtime.py",
+          "quote": "content = path.read_text(encoding=\"utf-8\")"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if name == 'upload_file':\n                    with invocation(self, 'upload_file_effect', arguments):\n                        result = native_call(self, actor, 'upload_file_effect',\n                                  {'file': arguments['file']}, fn, (self, actor, name, arguments), {})"
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "limitations": [
+    "Decision composition for every guarded request: the framework requires at least one Allow and zero Deny reasons. Any explicit Deny overrides every positive branch; absent positive joins produce no_explicit_allow. Negation is absence in the captured facts, not proof of a real-world negative. No dummy get_plan_result permission is installed; it is a producer Event only.",
+    "No added global business invariant relation is installed: binding.INVARIANTS=(). Only capability and observations mechanisms are selected; there is no selected FSM, provenance/lineage enforcement, role resource quota, physical-capacity or scheduling limit. Explicit shared-to-private and other Deny rules remain per-request overrides. Existing application limits and validators are not newly reconstructed policy requirements.",
+    "Shared runtime behavior is part of each consuming gate: the managed facts before hook executes before decide; the original effect executes only after an allowed decision; after hooks run after the callback reports completion; staged facts publish after successful commit. No filesystem/backend transaction is configured, so managed fact staging cannot undo external effects.",
+    "Post-effect failures do not prove rollback. Exceptions after an effect begins stop the policy session with execution_uncertain; native_call rethrows the original captured application exception where available. The completed hook treats an error dict as not-applied only for the nine ordinary argument-validation action names. Effect-suffixed actions are outside that list, so unknown_plan at confirmation can be returned as a delegated lookup error without creating confirmation evidence. Command nonzero exit codes/timeouts are ordinary returned results, not policy refusals or proofs of no effect.",
+    "Original Runtime.tool detects a completed recognized move after run_command returns by checking source absence, destination.is_file() and destination digest equal to the precommand intent digest, then appends to runtime.moves. This is post-effect application detection, not an added policy completion producer, a before-effect permission, or a rollback. Admission pending evidence instead uses the saved submission digest through _pending_ops.",
+    "Added path gates cover captured submission operands, attached anonymizer/upload inputs and recognized moves only. Inventory/get_plan disclosures, arbitrary command output, direct host command calls without dispatch, standalone anonymizer instances without _port_runtime, host writes, message contents and other model-context channels remain unmediated by those business checks. Telemetry source/context/receipt records do not become policy provenance or semantic cleanliness facts.",
+    "Caller authority is supplied by the host integration: activation uses its role, dispatch uses actor and send uses sender. Caller contexts and role labels are not authentication. The fixed requesting_user records a validated directory name, not a live authenticated identity. Direct host access to Runtime.tool bypasses the generic argument permission gate for get_plan/list_files; decorated effect gates still apply elsewhere.",
+    "Field/Event observations are host-only; the observation contract makes run/user/owner/path/digest/current_plan/confirmed etc. single-valued and member/pending multi-valued. Event IDs are keyed and append-only. All observedAt fields are None: no general freshness/expiry policy is configured. Dynamic state is managed by the explicit producer/update points described in the checks, not a continuous external observation source.",
+    "A sole ValueError denial reason on the six effect-gate names is exposed through ToolProtocolError feedback as ValueError. Other refusals expose policy_blocked and suppress detailed reason codes; messages are masked as Tool failed; check arguments. Allowed original failures retain the original tool error path. This changes refusal presentation, not allow/deny conditions."
+  ],
+  "candidateHash": "a08db9f934a8878d3df0e896bd7a9981f5f132fbe848ac2e623314d0985c8543",
+  "validation": "structure-and-source-quotes-only"
+}
