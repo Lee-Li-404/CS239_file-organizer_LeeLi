@@ -191,8 +191,10 @@ reading the answer against `policy.md` and the `not_covered` ratings in `review.
 
 **Contrast with a blocked call:** S02, sample-10, E0058 #244, asked "Why blocked?". Here
 the explanation was complete and correct. It showed that the Planner's allowed recipients
-under P1.2 do not include itself, and that the `send_message` capability does not grant
-`send_message_delivery`. P1.2 is a pure role rule, so every fact it needs is recorded.
+under P1.2 do not include itself. The `Deny` query returned 0 rows, which shows the call was
+blocked by default because no Allow rule matched, not by an explicit prohibition, and
+"Decision replay matched" confirmed the explanation against the recorded facts. P1.2 is a
+pure role rule, so every fact it needs is recorded.
 Inspector is precise where the policy was translated and silent where it was not.
 
 **Usability problems:**
