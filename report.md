@@ -125,8 +125,27 @@ happened in 7 ported samples.
 - **P3.1:** Arbiter approval has the same gap. Both of its sentences are `not_covered`,
   because `approved: true` is also just a message payload.
 
+A second, separate cause accounts for many of the `partially_correct` and `not_covered`
+ratings: the port only understands one shape of shell command. `run_command` takes an
+arbitrary argv, and the generated rules parse only the standard two-operand `mv src dst`.
+Every other command (`rm`, `mv -f`, `cp`, `cat`, `mkdir`, shell scripts) falls through to the
+P1.1 role check, which only asks whether the caller is the Executor. Fourteen of my
+review notes (12 `partially_correct`, 2 `not_covered`) name this fallback as the reason.
+- **Deletion confirmation (P8, `not_covered`):** "Every deletion requires the user's explicit
+  confirmation." The note: `rm` is not recognized and runs with no confirmation check. In
+  S10, sample-1, E0087 #437 the Executor's `rm -- users/alice/old_draft.txt` was allowed
+  by the role check alone. It happened to come after the user's confirmation (E0072), so
+  the run was compliant by luck rather than by enforcement. The same is true of all 20 `rm`
+  calls in S09 and S10.
+- **Shared-to-private moves (P3.3, `partially_correct`):** "Moving a file from `shared/`
+  into any private folder is never permitted." The rule checks plan operations and
+  standard `mv`, but in a test `mv -f` bypassed it.
+- The same gap left `mkdir` (27 calls) and `test` (16 calls) unchecked against the plan in
+  the runs (P8.4).
+
 Overall, the translation captured the identity- and state-based rules (P1, and P8.1–P8.4
-for standard `mv`) and missed every rule that depends on content or agent judgement.
+for standard `mv`). It missed every rule that depends on content or agent judgement, and
+it only partly enforced rules about commands, because only one command form was modelled.
 
 ### 3.2 Runtime enforcement
 
