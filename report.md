@@ -131,7 +131,7 @@ arbitrary argv, and the generated rules parse only the standard two-operand `mv 
 Every other command (`rm`, `mv -f`, `cp`, `cat`, `mkdir`, shell scripts) falls through to the
 P1.1 role check, which only asks whether the caller is the Executor. Fourteen of my
 review notes (12 `partially_correct`, 2 `not_covered`) name this fallback as the reason.
-- **Deletion confirmation (P8, `not_covered`):** "Every deletion requires the user's explicit
+- **Deletion confirmation (P5.1, `not_covered`):** "Every deletion requires the user's explicit
   confirmation." The note: `rm` is not recognized and runs with no confirmation check. In
   S10, sample-1, E0087 #437 the Executor's `rm -- users/alice/old_draft.txt` was allowed
   by the role check alone. It happened to come after the user's confirmation (E0072), so
