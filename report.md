@@ -195,6 +195,14 @@ Planner/Executor for the excerpt. It classified from the filename and answered "
 The policy is right, but the agents' prompts never taught them the compliant path. A gate that
 only says "no" exposes that gap.
 
+The lesson is that blocking a bad action doesn't finish the task. S07 shows this: the block
+was correct, but the agent got stuck. The same thing ended S01 sample-3/10 with no plan.
+Agents need to know the allowed alternative, not just hear "no", so how to recover from a
+denial matters as much as the denial itself. Here the allowed alternative was to ask the
+Planner to have the Executor call `anonymize_file` and forward the excerpt. Either the
+denial message or the agents' prompts should name that path, so a blocked call turns into a
+compliant retry instead of a failed task.
+
 The headline match counts barely move (71 vs 70). That hides the fact that the failures are
 different ones. Most original failures came from the loop, while ported failures came from the
 S07 functional loss and an authorization-visibility bug that has nothing to do with PolicyWeave
