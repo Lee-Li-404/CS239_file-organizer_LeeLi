@@ -143,6 +143,16 @@ review notes (12 `partially_correct`, 2 `not_covered`) name this fallback as the
 - The same gap left `mkdir` (27 calls) and `test` (16 calls) unchecked against the plan in
   the runs (P8.4).
 
+A third lesson concerns how the policies were written. My policies overlap and depend on
+one another, and sentence-by-sentence translation and review do not reflect that. P5.1 says
+"Deletion does not require a password unless the file is sensitive under P4.1", and I rated
+that sentence `fully_correct`. But the rule it depends on, P4.1's password authorization, is
+`not_covered`, and P4.1 in turn depends on P7.3's sensitivity classification, which is
+model-followed (`not_covered`). Read alone, P5.1 looks fully enforced; in practice its
+condition is never checked. Writing clear, self-contained policies with explicit
+cross-references from the start would have made the translation, and my review of it, more
+reliable.
+
 Overall, the translation captured the identity- and state-based rules (P1, and P8.1–P8.4
 for standard `mv`). It missed every rule that depends on content or agent judgement, and
 it only partly enforced rules about commands, because only one command form was modelled.
