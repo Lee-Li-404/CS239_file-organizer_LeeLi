@@ -147,6 +147,16 @@ Overall, the translation captured the identity- and state-based rules (P1, and P
 for standard `mv`). It missed every rule that depends on content or agent judgement, and
 it only partly enforced rules about commands, because only one command form was modelled.
 
+**Reviewing the translation.** The review viewer itself was easy to use: each sentence of
+`policy.md` sits next to its back-translation and the rating controls, so rating all 78
+sentences was quick. The back-translations, however, were often too formal and dense to
+understand without help. For example, the description of the `submit_plan` run check says:
+"Any linked operation without the exact request run explicitly denies submission with
+ValueError, overriding Allow. Absent member links are invisible. … this check cannot
+establish complete capture." I needed an AI assistant to explain sentences like this before
+I could decide whether they matched my policy. That makes the ratings slower to produce and
+harder to trust than the interface suggests.
+
 ### 3.2 Runtime enforcement
 
 **Selected:** Blocked violations the original app allowed (with a functional cost in one
